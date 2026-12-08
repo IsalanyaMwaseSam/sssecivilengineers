@@ -147,6 +147,7 @@ export const TEAM_MEMBERS = [
     name: 'Eng. Sowade Sharif',
     role: 'CEO & Founder',
     image: '/img/IMG-20240623-WA0016.jpg',
+    imagePosition: 'center 35%',
     bio: 'Leads civil engineering strategy, client relations, and quality assurance across all residential and commercial builds.',
     whatsapp: 'https://wa.me/256787881296',
   },

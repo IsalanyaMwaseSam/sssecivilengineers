@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import PageHero from './components/common/PageHero';
+import ProcessTimeline from './components/common/ProcessTimeline';
 import { COMPANY_INFO, COMPANY_STATS } from './data/siteData';
 
 const VALUES = [
@@ -74,9 +75,9 @@ const About = () => {
             <div className="col-lg-6">
               <img
                 src="/img/IMG-20240623-WA0246.jpg"
-                alt="Triple S civil engineering construction showcase"
+                alt="Triple S civil engineer supervising structural steelwork on site"
                 className="img-fluid w-100 rounded-3"
-                style={{ height: '440px', objectFit: 'cover', boxShadow: 'var(--ts-shadow-lg)' }}
+                style={{ height: '400px', objectFit: 'cover', objectPosition: 'center 20%', boxShadow: 'var(--ts-shadow-lg)' }}
               />
             </div>
           </div>
@@ -97,12 +98,12 @@ const About = () => {
               <div key={val.title} className="col-sm-6 col-lg-3">
                 <div className="ts-card p-4">
                   <div
-                    className="d-inline-flex align-items-center justify-content-center rounded-3 mb-3 text-primary fs-4"
-                    style={{ width: '52px', height: '52px', background: 'var(--ts-amber-soft)' }}
+                    className="d-inline-flex align-items-center justify-content-center rounded-3 mb-3 text-primary fs-5"
+                    style={{ width: '44px', height: '44px', background: 'var(--ts-amber-soft)' }}
                   >
                     <i className={`bi ${val.icon}`}></i>
                   </div>
-                  <h5>{val.title}</h5>
+                  <h6>{val.title}</h6>
                   <p className="small text-muted mb-0">{val.text}</p>
                 </div>
               </div>
@@ -110,6 +111,8 @@ const About = () => {
           </div>
         </div>
       </section>
+
+      <ProcessTimeline />
     </>
   );
 };

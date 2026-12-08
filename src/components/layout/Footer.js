@@ -121,12 +121,33 @@ const Footer = () => {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="ts-back-to-top"
+          className="ts-back-to-top d-none d-md-inline-flex"
           aria-label="Back to top"
         >
           <i className="bi bi-arrow-up"></i>
         </button>
       )}
+
+      {/* Mobile Quick-Action Bottom Dock */}
+      <nav className="ts-mobile-dock d-md-none" aria-label="Quick contact actions">
+        <a href={COMPANY_INFO.phoneHref} className="ts-dock-btn">
+          <i className="bi bi-telephone-fill"></i>
+          <span>Call</span>
+        </a>
+        <a
+          href={COMPANY_INFO.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ts-dock-btn ts-dock-btn-wa"
+        >
+          <i className="fab fa-whatsapp"></i>
+          <span>WhatsApp</span>
+        </a>
+        <Link to="/contact" className="ts-dock-btn ts-dock-btn-quote">
+          <i className="bi bi-file-earmark-text"></i>
+          <span>Quote</span>
+        </Link>
+      </nav>
     </>
   );
 };

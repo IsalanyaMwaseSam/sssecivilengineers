@@ -28,7 +28,12 @@ const Team = () => {
             {TEAM_MEMBERS.map((member) => (
               <div key={member.name} className="col-sm-6 col-lg-3">
                 <div className="ts-card d-flex flex-column">
-                  <img src={member.image} alt={member.name} className="ts-team-img" />
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="ts-team-img"
+                    style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
+                  />
                   <div className="p-4 d-flex flex-column flex-grow-1">
                     <h5 className="mb-1">{member.name}</h5>
                     <div className="small text-primary fw-semibold mb-2">{member.role}</div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import PageHero from './components/common/PageHero';
 import InquiryForm from './components/common/InquiryForm';
+import ProjectEstimator from './components/common/ProjectEstimator';
 import TestimonialSection from './components/common/TestimonialSection';
 import { SERVICES } from './data/siteData';
 
@@ -60,7 +61,9 @@ const Service = () => {
         </div>
       </section>
 
-      <section className="ts-section ts-section-dark">
+      <ProjectEstimator />
+
+      <section className="ts-section ts-section-dark ts-blueprint-bg">
         <div className="container">
           <div className="row g-4 g-lg-5 align-items-center">
             <div className="col-lg-5">
