@@ -573,8 +573,8 @@ const AdminDashboard = () => {
 
         {/* TAB 2: CONSULTATIONS & INQUIRIES */}
         {activeTab === 'inquiries' && (
-          <div className="bg-white rounded-3 border p-4">
-            <div className="d-flex align-items-center justify-content-between mb-3">
+          <div className="bg-white rounded-3 border p-3 p-md-4">
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
               <h5 className="mb-0">Client Consultation Requests ({inquiries.length})</h5>
               <button
                 type="button"
@@ -596,57 +596,85 @@ const AdminDashboard = () => {
                   const cleanPhone = (inq.phone || '').replace(/[^\d+]/g, '');
                   const waDigits = cleanPhone.replace(/^\+/, '').replace(/^0/, '256');
                   return (
-                    <div
-                      key={inq.id}
-                      className="p-3 rounded-3 border"
-                      style={{ borderColor: 'var(--ts-border)', background: '#fafcff' }}
-                    >
-                      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                        <div>
-                          <strong className="me-2">{inq.name}</strong>
-                          {inq.phone && <span className="small text-dark me-2">{inq.phone}</span>}
-                          {inq.email && <span className="small text-muted">{inq.email}</span>}
+                    <div key={inq.id} className="ts-inquiry-card">
+                      {/* Header: Client Name + Status */}
+                      <div className="d-flex align-items-start justify-content-between gap-2 mb-2">
+                        <div className="flex-grow-1" style={{ minWidth: 0 }}>
+                          <div className="fw-bold ts-inquiry-text">{inq.name}</div>
+                          <div className="d-flex flex-column flex-sm-row flex-wrap gap-1 gap-sm-3 mt-1 small">
+                            {inq.phone && (
+                              <a
+                                href={`tel:${cleanPhone}`}
+                                className="text-dark fw-semibold ts-inquiry-text"
+                              >
+                                <i className="bi bi-telephone text-primary me-1"></i>
+                                {inq.phone}
+                              </a>
+                            )}
+                            {inq.email && (
+                              <a
+                                href={`mailto:${inq.email}`}
+                                className="text-muted ts-inquiry-text"
+                              >
+                                <i className="bi bi-envelope me-1"></i>
+                                {inq.email}
+                              </a>
+                            )}
+                          </div>
                         </div>
-                        <span className={`ts-badge-status ts-badge-${inq.status || 'new'}`}>
+                        <span
+                          className={`ts-badge-status ts-badge-${inq.status || 'new'} flex-shrink-0`}
+                        >
                           {inq.status || 'new'}
                         </span>
                       </div>
 
-                      <div className="d-flex flex-wrap gap-2 mb-2" style={{ fontSize: '0.76rem' }}>
+                      {/* Wrapping Consultation Chips (never overflow screen) */}
+                      <div className="d-flex flex-wrap gap-2 mb-3">
                         {inq.service_type && (
-                          <span className="badge bg-light text-dark border">
-                            Service: {inq.service_type}
+                          <span className="ts-meta-chip">
+                            <i className="bi bi-hammer text-primary me-1 flex-shrink-0"></i>
+                            <span>{inq.service_type}</span>
                           </span>
                         )}
                         {inq.location && (
-                          <span className="badge bg-light text-dark border">
-                            Site: {inq.location}
+                          <span className="ts-meta-chip">
+                            <i className="bi bi-geo-alt text-primary me-1 flex-shrink-0"></i>
+                            <span>Site: {inq.location}</span>
                           </span>
                         )}
                         {inq.budget_range && (
-                          <span className="badge bg-light text-dark border">
-                            Budget: {inq.budget_range}
+                          <span className="ts-meta-chip">
+                            <i className="bi bi-cash-coin text-primary me-1 flex-shrink-0"></i>
+                            <span>Budget: {inq.budget_range}</span>
                           </span>
                         )}
                         {inq.preferred_date && (
-                          <span className="badge bg-light text-dark border">
-                            Preferred Date: {inq.preferred_date}
+                          <span className="ts-meta-chip">
+                            <i className="bi bi-calendar-event text-primary me-1 flex-shrink-0"></i>
+                            <span>Date: {inq.preferred_date}</span>
                           </span>
                         )}
                         {inq.contact_method && (
-                          <span className="badge bg-light text-primary border">
-                            Prefers: {inq.contact_method}
+                          <span className="ts-meta-chip ts-meta-chip-accent">
+                            <i className="bi bi-chat-dots me-1 flex-shrink-0"></i>
+                            <span>Prefers: {inq.contact_method}</span>
                           </span>
                         )}
                       </div>
 
-                      <p className="small mb-3">{inq.message}</p>
+                      {/* Message Body */}
+                      <p className="small mb-3 p-2 p-sm-3 rounded bg-white border ts-inquiry-text">
+                        {inq.message}
+                      </p>
 
-                      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                        <span className="small text-muted">
+                      {/* Timestamp + Mobile-Friendly Button Grid */}
+                      <div className="d-flex flex-column gap-2">
+                        <span className="small text-muted" style={{ fontSize: '0.75rem' }}>
+                          <i className="bi bi-clock me-1"></i>
                           {inq.created_at ? new Date(inq.created_at).toLocaleString() : ''}
                         </span>
-                        <div className="d-flex flex-wrap gap-1">
+                        <div className="ts-inquiry-actions">
                           {waDigits && (
                             <a
                               href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
@@ -656,12 +684,14 @@ const AdminDashboard = () => {
                               rel="noopener noreferrer"
                               className="btn btn-sm btn-success"
                             >
-                              <i className="fab fa-whatsapp me-1"></i>WhatsApp
+                              <i className="fab fa-whatsapp"></i>
+                              <span>WhatsApp</span>
                             </a>
                           )}
                           {cleanPhone && (
                             <a href={`tel:${cleanPhone}`} className="btn btn-sm btn-outline-dark">
-                              <i className="bi bi-telephone me-1"></i>Call
+                              <i className="bi bi-telephone"></i>
+                              <span>Call</span>
                             </a>
                           )}
                           <button
@@ -669,21 +699,24 @@ const AdminDashboard = () => {
                             className="btn btn-sm btn-outline-primary"
                             onClick={() => updateInquiryStatus(inq.id, 'scheduled')}
                           >
-                            Scheduled
+                            <i className="bi bi-calendar-check"></i>
+                            <span>Scheduled</span>
                           </button>
                           <button
                             type="button"
                             className="btn btn-sm btn-outline-success"
                             onClick={() => updateInquiryStatus(inq.id, 'replied')}
                           >
-                            Replied
+                            <i className="bi bi-check2-all"></i>
+                            <span>Replied</span>
                           </button>
                           <button
                             type="button"
-                            className="btn btn-sm btn-outline-danger"
+                            className="btn btn-sm btn-outline-danger ts-action-full-sm"
                             onClick={() => deleteInquiry(inq.id)}
                           >
-                            Delete
+                            <i className="bi bi-trash"></i>
+                            <span>Delete Request</span>
                           </button>
                         </div>
                       </div>
@@ -1129,10 +1162,10 @@ const AdminDashboard = () => {
                     {auditLogs.map((log) => (
                       <div
                         key={log.id}
-                        className="p-2 rounded border small"
+                        className="p-2 rounded border small ts-inquiry-text"
                         style={{ background: '#fafcff', fontSize: '0.78rem' }}
                       >
-                        <div className="d-flex justify-content-between">
+                        <div className="d-flex flex-wrap justify-content-between gap-1">
                           <strong
                             className={
                               log.event.includes('failed') ? 'text-danger' : 'text-dark'
@@ -1144,7 +1177,7 @@ const AdminDashboard = () => {
                             {log.created_at ? new Date(log.created_at).toLocaleString() : ''}
                           </span>
                         </div>
-                        <div className="text-muted">
+                        <div className="text-muted ts-inquiry-text">
                           User: {log.actor || '—'} • IP: {log.ip || '—'} • {log.details}
                         </div>
                       </div>

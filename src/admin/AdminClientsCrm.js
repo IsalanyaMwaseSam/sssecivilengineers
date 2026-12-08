@@ -371,7 +371,7 @@ const AdminClientsCrm = ({ onAuthError, onNotify }) => {
       </form>
 
       {/* 2. Active Client Projects + Photo/Video Progress Poster + Messages */}
-      <div className="bg-white rounded-3 border p-4">
+      <div className="bg-white rounded-3 border p-3 p-md-4">
         <h5 className="mb-3">Tracked Client Projects ({clientProjects.length})</h5>
         {clientProjects.length === 0 ? (
           <p className="small text-muted mb-0">
@@ -380,17 +380,17 @@ const AdminClientsCrm = ({ onAuthError, onNotify }) => {
         ) : (
           <div className="d-flex flex-column gap-4">
             {clientProjects.map((cp) => (
-              <div key={cp.id} className="p-3 rounded-3 border" style={{ background: '#fafcff' }}>
-                <div className="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
-                  <div>
+              <div key={cp.id} className="ts-inquiry-card">
+                <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2 mb-2">
+                  <div style={{ minWidth: 0 }}>
                     <span className="badge bg-dark me-2">{cp.tracking_code}</span>
-                    <strong>{cp.title}</strong>
-                    <div className="small text-muted">
+                    <strong className="ts-inquiry-text">{cp.title}</strong>
+                    <div className="small text-muted ts-inquiry-text mt-1">
                       Client: <strong>{cp.client_name || 'Unlinked'}</strong> • {cp.location} •{' '}
                       {cp.stage} ({cp.progress}%)
                     </div>
                   </div>
-                  <div className="d-flex flex-wrap gap-2">
+                  <div className="ts-inquiry-actions" style={{ maxWidth: '340px' }}>
                     <button
                       type="button"
                       className="btn btn-sm btn-primary"
@@ -405,15 +405,16 @@ const AdminClientsCrm = ({ onAuthError, onNotify }) => {
                         });
                       }}
                     >
-                      <i className="bi bi-camera-video me-1"></i>
-                      Post Photo / Video Update
+                      <i className="bi bi-camera-video"></i>
+                      <span>Post Media</span>
                     </button>
                     <button
                       type="button"
                       className="btn btn-sm btn-outline-danger"
                       onClick={() => deleteClientProject(cp.id)}
                     >
-                      Delete
+                      <i className="bi bi-trash"></i>
+                      <span>Delete</span>
                     </button>
                   </div>
                 </div>
@@ -661,35 +662,35 @@ const AdminClientsCrm = ({ onAuthError, onNotify }) => {
 
             <div className="d-flex flex-column gap-2">
               {meetings.map((mt) => (
-                <div key={mt.id} className="p-2 rounded border bg-light small">
-                  <div className="d-flex justify-content-between align-items-center">
-                    <strong>
+                <div key={mt.id} className="ts-inquiry-card small">
+                  <div className="d-flex justify-content-between align-items-start gap-2">
+                    <strong className="ts-inquiry-text">
                       {mt.title} ({mt.client_name || 'Client'})
                     </strong>
-                    <span className="ts-badge-status ts-badge-scheduled">{mt.status}</span>
+                    <span className="ts-badge-status ts-badge-scheduled flex-shrink-0">{mt.status}</span>
                   </div>
-                  <div className="text-primary" style={{ fontSize: '0.76rem' }}>
+                  <div className="text-primary ts-inquiry-text mt-1" style={{ fontSize: '0.76rem' }}>
                     {mt.meeting_type} • {mt.scheduled_date} {mt.scheduled_time}
                   </div>
-                  {mt.notes && <div className="text-muted">{mt.notes}</div>}
-                  <div className="d-flex gap-1 mt-2">
+                  {mt.notes && <div className="text-muted ts-inquiry-text mt-1">{mt.notes}</div>}
+                  <div className="ts-inquiry-actions mt-2">
                     <button
                       type="button"
-                      className="btn btn-sm btn-outline-primary py-0"
+                      className="btn btn-sm btn-outline-primary"
                       onClick={() => updateMeetingStatus(mt.id, 'scheduled')}
                     >
                       Confirm
                     </button>
                     <button
                       type="button"
-                      className="btn btn-sm btn-outline-success py-0"
+                      className="btn btn-sm btn-outline-success"
                       onClick={() => updateMeetingStatus(mt.id, 'completed')}
                     >
                       Done
                     </button>
                     <button
                       type="button"
-                      className="btn btn-sm btn-outline-danger py-0"
+                      className="btn btn-sm btn-outline-danger ts-action-full-sm"
                       onClick={() => updateMeetingStatus(mt.id, 'cancelled')}
                     >
                       Cancel
@@ -703,7 +704,7 @@ const AdminClientsCrm = ({ onAuthError, onNotify }) => {
 
         {/* Registered Client Accounts Directory */}
         <div className="col-lg-6">
-          <div className="bg-white rounded-3 border p-4 h-100">
+          <div className="bg-white rounded-3 border p-3 p-md-4 h-100">
             <h5 className="mb-3">Registered Client Records ({clients.length})</h5>
             {clients.length === 0 ? (
               <p className="small text-muted mb-0">
@@ -712,12 +713,12 @@ const AdminClientsCrm = ({ onAuthError, onNotify }) => {
             ) : (
               <div className="d-flex flex-column gap-2">
                 {clients.map((c) => (
-                  <div key={c.id} className="p-3 rounded border bg-light small">
-                    <div className="fw-bold">{c.name}</div>
-                    <div>
+                  <div key={c.id} className="ts-inquiry-card small">
+                    <div className="fw-bold ts-inquiry-text">{c.name}</div>
+                    <div className="ts-inquiry-text">
                       {c.email} {c.phone ? `• ${c.phone}` : ''}
                     </div>
-                    {c.location && <div className="text-muted">Location: {c.location}</div>}
+                    {c.location && <div className="text-muted ts-inquiry-text">Location: {c.location}</div>}
                     <div className="text-muted" style={{ fontSize: '0.72rem' }}>
                       Joined {c.created_at ? new Date(c.created_at).toLocaleDateString() : ''}
                     </div>

@@ -850,6 +850,87 @@ a {
   background: var(--ts-surface);
   min-height: 75vh;
   padding: 2rem 0 3.5rem;
+  overflow-x: hidden;
+}
+
+.ts-admin-shell * {
+  min-width: 0;
+}
+
+.ts-inquiry-card {
+  border: 1px solid var(--ts-border);
+  background: #fafcff;
+  border-radius: 12px;
+  padding: 0.9rem;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.ts-inquiry-text {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.ts-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.35;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.28rem 0.6rem;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ts-ink);
+  border: 1px solid var(--ts-border);
+}
+
+.ts-meta-chip-accent {
+  background: var(--ts-amber-soft);
+  color: var(--ts-ink);
+  border-color: rgba(217, 119, 6, 0.3);
+}
+
+.ts-inquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.ts-inquiry-actions > .btn,
+.ts-inquiry-actions > a.btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: 8px;
+}
+
+@media (max-width: 575.98px) {
+  .ts-admin-shell {
+    padding: 1.25rem 0 3rem;
+  }
+
+  .ts-inquiry-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .ts-inquiry-actions > .ts-action-full-sm {
+    grid-column: 1 / -1;
+  }
 }
 
 .ts-stat-tile {
