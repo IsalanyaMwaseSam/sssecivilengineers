@@ -1,82 +1,132 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { COMPANY_INFO } from '../../data/siteData';
 
 const Footer = () => {
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 320);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
     <>
-      {/* Footer Start */}
-      <div className="footer container-fluid position-relative bg-dark bg-light-radial text-white-50 py-4 px-4">
-        <div className="row g-4">
-          <div className="col-lg-6 pe-lg-4">
-            <Link to="/" className="navbar-brand">
-              <h1 className="m-0 text-uppercase text-white" style={{ fontSize: '14px' }}><i className="bi bi-building text-primary me-2"></i>TRIPLE S EXPENDABLE CIVIL ENGINEERS LTD</h1>
-            </Link>
-            <p className="mb-2">You dream, we build....See your dream come to life.</p>
-            <p className="mb-2"><i className="fa fa-map-marker-alt me-2"></i>Nansana</p>
-            <p className="mb-2"><i className="fa fa-phone-alt me-2"></i>+256751299834</p>
-            <p className="mb-3"><i className="fa fa-envelope me-2"></i>info@example.com</p>
-            <div className="d-flex justify-content-start mt-3">
-              <a className="btn btn-sm-square btn-primary rounded me-2" href="https://freewebsitecode.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-twitter"></i></a>
-              <a className="btn btn-sm-square btn-primary rounded me-2" href="https://facebook.com/freewebsitecode/" target="_blank" rel="noopener noreferrer"><i className="fab fa-facebook-f"></i></a>
-              <a className="btn btn-sm-square btn-primary rounded me-2" href="https://freewebsitecode.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-linkedin-in"></i></a>
-              <a className="btn btn-sm-square btn-primary rounded" href="https://wa.me/256787881296" target="_blank" rel="noopener noreferrer"><i className="fab fa-whatsapp"></i></a>
-            </div>
-          </div>
-          <div className="col-lg-6 ps-lg-4">
-            <div className="row g-4">
-              <div className="col-sm-6">
-                <h4 className="text-white text-uppercase mb-3 fs-6">Quick Links</h4>
-                <div className="d-flex flex-column justify-content-start">
-                  <Link className="text-white-50 small mb-1" to="/"><i className="fa fa-angle-right me-2"></i>Home</Link>
-                  <Link className="text-white-50 small mb-1" to="/about"><i className="fa fa-angle-right me-2"></i>About Us</Link>
-                  <Link className="text-white-50 small mb-1" to="/service"><i className="fa fa-angle-right me-2"></i>Our Services</Link>
-                  <Link className="text-white-50 small mb-1" to="/team"><i className="fa fa-angle-right me-2"></i>Meet The Team</Link>
-                  <Link className="text-white-50 small" to="/contact"><i className="fa fa-angle-right me-2"></i>Contact Us</Link>
-                </div>
-              </div>
-              <div className="col-sm-6">
-                <h4 className="text-white text-uppercase mb-3 fs-6">Popular Links</h4>
-                <div className="d-flex flex-column justify-content-start">
-                  <Link className="text-white-50 small mb-1" to="/"><i className="fa fa-angle-right me-2"></i>Home</Link>
-                  <Link className="text-white-50 small mb-1" to="/about"><i className="fa fa-angle-right me-2"></i>About Us</Link>
-                  <Link className="text-white-50 small mb-1" to="/service"><i className="fa fa-angle-right me-2"></i>Our Services</Link>
-                  <Link className="text-white-50 small mb-1" to="/team"><i className="fa fa-angle-right me-2"></i>Meet The Team</Link>
-                  <Link className="text-white-50 small" to="/contact"><i className="fa fa-angle-right me-2"></i>Contact Us</Link>
-                </div>
-              </div>
-              <div className="col-sm-12">
-                <h4 className="text-white text-uppercase mb-3 fs-6">Newsletter</h4>
-                <div className="w-100">
-                  <div className="input-group">
-                    <input type="text" className="form-control border-light" style={{ padding: '12px 20px' }} placeholder="Your Email Address" /><button className="btn btn-primary px-3 py-2">Sign Up</button>
-                  </div>
-                </div>
+      <footer className="ts-footer pt-5">
+        <div className="container pb-5">
+          <div className="row g-4">
+            <div className="col-lg-4 col-md-6">
+              <Link to="/" className="ts-brand mb-3">
+                <span className="ts-brand-mark">
+                  <i className="bi bi-building"></i>
+                </span>
+                <span>
+                  TRIPLE S CIVIL ENGINEERS
+                  <span className="ts-brand-sub">Expendable Civil Engineers Ltd</span>
+                </span>
+              </Link>
+              <p className="mb-3 small" style={{ color: '#94a3b8' }}>
+                {COMPANY_INFO.tagline} Delivering reliable building construction, architectural
+                design, plumbing, electrical works, and renovations across Uganda.
+              </p>
+              <div className="d-flex flex-wrap gap-2 mt-3">
+                <a
+                  href={COMPANY_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ts-whatsapp py-2 px-3 small"
+                >
+                  <i className="fab fa-whatsapp"></i>
+                  <span>WhatsApp Us</span>
+                </a>
+                <a href={COMPANY_INFO.phoneHref} className="btn-ts-outline-light py-2 px-3 small">
+                  <i className="bi bi-telephone"></i>
+                  <span>Call Office</span>
+                </a>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-      <div className="container-fluid bg-dark bg-light-radial text-white border-top border-primary px-0">
-        <div className="d-flex flex-column flex-md-row justify-content-between">
-          <div className="py-3 px-4 text-center text-md-start">
-            <p className="mb-0 small">&copy; <a className="text-primary" href="https://freewebsitecode.com" target="_blank" rel="noopener noreferrer">Triple S Expendable Civil Engineers Ltd</a>. All Rights Reserved.</p>
-          </div>
-          <div className="py-3 px-4 bg-primary footer-shape position-relative text-center text-md-end">
-            <p className="mb-0 small">Designed by @<a className="text-dark" href="https://stechnologies.netlify.app" target="_blank" rel="noopener noreferrer">SamTouch Technologies</a></p>
-          </div>
-        </div>
-      </div>
-      {/* Footer End */}
 
-      {/* Back to Top */}
-      <button
-        type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="btn btn-lg btn-primary btn-lg-square back-to-top"
-        aria-label="Back to top"
-      >
-        <i className="bi bi-arrow-up"></i>
-      </button>
+            <div className="col-lg-2 col-6">
+              <h5>Company</h5>
+              <ul className="list-unstyled d-flex flex-column gap-2 small mb-0">
+                <li><Link to="/">Home</Link></li>
+                <li><Link to="/about">About Us</Link></li>
+                <li><Link to="/service">Our Services</Link></li>
+                <li><Link to="/project">Projects</Link></li>
+                <li><Link to="/gallery">Photo Gallery</Link></li>
+              </ul>
+            </div>
+
+            <div className="col-lg-2 col-6">
+              <h5>Explore</h5>
+              <ul className="list-unstyled d-flex flex-column gap-2 small mb-0">
+                <li><Link to="/team">Meet The Team</Link></li>
+                <li><Link to="/testimonial">Client Reviews</Link></li>
+                <li><Link to="/contact">Get A Quote</Link></li>
+                <li><Link to="/admin/login">Admin Login</Link></li>
+              </ul>
+            </div>
+
+            <div className="col-lg-4 col-md-6">
+              <h5>Office & Contact</h5>
+              <ul className="list-unstyled d-flex flex-column gap-2 small mb-0">
+                <li className="d-flex align-items-start gap-2">
+                  <i className="bi bi-geo-alt-fill text-primary mt-1"></i>
+                  <span>{COMPANY_INFO.location}</span>
+                </li>
+                <li className="d-flex align-items-start gap-2">
+                  <i className="bi bi-telephone-fill text-primary mt-1"></i>
+                  <a href={COMPANY_INFO.phoneHref}>{COMPANY_INFO.phoneDisplay}</a>
+                </li>
+                <li className="d-flex align-items-start gap-2">
+                  <i className="fab fa-whatsapp text-success mt-1"></i>
+                  <a href={COMPANY_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    {COMPANY_INFO.whatsappDisplay}
+                  </a>
+                </li>
+                <li className="d-flex align-items-start gap-2">
+                  <i className="bi bi-clock-fill text-primary mt-1"></i>
+                  <span>{COMPANY_INFO.hours}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="ts-footer-bottom py-3">
+          <div className="container">
+            <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 text-center text-md-start">
+              <p className="mb-0">
+                &copy; {new Date().getFullYear()}{' '}
+                <strong className="text-white">{COMPANY_INFO.name}</strong>. All Rights Reserved.
+              </p>
+              <p className="mb-0">
+                Crafted by{' '}
+                <a
+                  href="https://stechnologies.netlify.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary fw-semibold"
+                >
+                  SamTouch Technologies
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {showTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="ts-back-to-top"
+          aria-label="Back to top"
+        >
+          <i className="bi bi-arrow-up"></i>
+        </button>
+      )}
     </>
   );
 };

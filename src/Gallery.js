@@ -1,11 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import PageHero from './components/common/PageHero';
+import LightboxModal from './components/common/LightboxModal';
 import { API_BASE, parseJsonSafe } from './config';
 
 const Gallery = () => {
   const [galleryItems, setGalleryItems] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState('All');
   const [loading, setLoading] = useState(true);
-  const [message, setMessage] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [previewItem, setPreviewItem] = useState(null);
 
   useEffect(() => {
     const fetchGalleryItems = async () => {
@@ -15,10 +19,10 @@ const Gallery = () => {
           const data = await parseJsonSafe(response);
           setGalleryItems(Array.isArray(data) ? data : []);
         } else {
-          setMessage('Failed to fetch gallery items.');
+          setErrorMsg('Failed to fetch gallery items from the server.');
         }
       } catch (error) {
-        setMessage('Network error. Could not fetch gallery items.');
+        setErrorMsg('Unable to reach the gallery server right now. Please refresh in a moment.');
         console.error('Error fetching gallery items:', error);
       } finally {
         setLoading(false);
@@ -28,55 +32,125 @@ const Gallery = () => {
     fetchGalleryItems();
   }, []);
 
-  useEffect(() => {
-    if (window.lightbox) {
-      window.lightbox.option({ resizeDuration: 200, wrapAround: true });
-    }
+  const categories = useMemo(() => {
+    const unique = new Set(galleryItems.map((item) => item.category || 'Construction'));
+    return ['All', ...Array.from(unique)];
   }, [galleryItems]);
+
+  const filteredItems =
+    selectedCategory === 'All'
+      ? galleryItems
+      : galleryItems.filter((item) => (item.category || 'Construction') === selectedCategory);
 
   return (
     <>
-      {/* Page Header Start */}
-      <div className="container-fluid page-header">
-        <h1 className="display-3 text-uppercase text-white mb-3">Our Gallery</h1>
-        <div className="d-inline-flex text-white">
-          <h6 className="text-uppercase m-0"><Link to="/">Home</Link></h6>
-          <h6 className="text-white m-0 px-3">/</h6>
-          <h6 className="text-uppercase text-white m-0">Gallery</h6>
-        </div>
-      </div>
-      {/* Page Header End */}
+      <PageHero
+        title="Photo Gallery"
+        breadcrumb="Gallery"
+        subtitle="Live progress photos and completed builds uploaded directly from our engineering sites."
+      />
 
-      {/* Gallery Start */}
-      <div className="container-fluid bg-light py-5 px-5">
-        <div className="text-center mx-auto mb-4" style={{ maxWidth: '600px' }}>
-          <h1 className="display-5 text-uppercase mb-3 section-title">Our <span className="text-primary">Photo</span> Gallery</h1>
-        </div>
-        {message && <div className="alert alert-info text-center">{message}</div>}
-        <div className="row g-4 portfolio-container">
+      <section className="ts-section ts-section-surface">
+        <div className="container">
+          {errorMsg && (
+            <div className="alert alert-warning text-center mb-4" role="alert">
+              {errorMsg}
+            </div>
+          )}
+
+          {!loading && galleryItems.length > 0 && categories.length > 2 && (
+            <div className="d-flex flex-wrap justify-content-center gap-2 mb-4">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`ts-filter-pill${selectedCategory === cat ? ' active' : ''}`}
+                  onClick={() => setSelectedCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          )}
+
           {loading ? (
-            <p className="text-center">Loading gallery...</p>
-          ) : galleryItems.length === 0 ? (
-            <p className="text-center">No gallery items available yet.</p>
-          ) : (
-            galleryItems.map((item) => (
-              <div key={item.id} className="col-xl-4 col-lg-6 col-md-6 portfolio-item first">
-                <div className="position-relative portfolio-box rounded shadow">
-                  <img className="img-fluid w-100 rounded" src={`${API_BASE}${item.imageUrl}`} alt={item.title} style={{ objectFit: 'cover', height: '250px' }} />
-                  <div className="portfolio-title shadow-sm">
-                    <p className="h5 text-uppercase mb-1">{item.title}</p>
-                    <span className="text-body"><small><i className="fa fa-info-circle text-primary me-1"></i>{item.description}</small></span>
+            <div className="row g-4">
+              {[1, 2, 3].map((n) => (
+                <div key={n} className="col-md-6 col-lg-4">
+                  <div className="ts-gallery-card p-3">
+                    <div
+                      className="rounded-3 mb-3"
+                      style={{ height: '220px', background: '#e2e8f0' }}
+                    />
+                    <div
+                      className="rounded mb-2"
+                      style={{ height: '18px', width: '60%', background: '#e2e8f0' }}
+                    />
+                    <div
+                      className="rounded"
+                      style={{ height: '14px', width: '85%', background: '#edf2f7' }}
+                    />
                   </div>
-                  <a className="portfolio-btn" href={`${API_BASE}${item.imageUrl}`} data-lightbox="portfolio">
-                    <i className="bi bi-plus text-white"></i>
-                  </a>
                 </div>
+              ))}
+            </div>
+          ) : filteredItems.length === 0 ? (
+            <div className="text-center bg-white rounded-3 border p-5 mx-auto" style={{ maxWidth: '560px' }}>
+              <div className="fs-1 text-primary mb-2">
+                <i className="bi bi-images"></i>
               </div>
-            ))
+              <h5 className="mb-2">No Uploaded Gallery Photos Yet</h5>
+              <p className="small text-muted mb-4">
+                New project site photos uploaded through the Admin Gallery will appear here
+                automatically. In the meantime, explore our featured portfolio projects.
+              </p>
+              <Link to="/project" className="btn-ts-primary">
+                <span>View Featured Projects</span>
+                <i className="bi bi-arrow-right"></i>
+              </Link>
+            </div>
+          ) : (
+            <div className="row g-4">
+              {filteredItems.map((item) => {
+                const fullImgUrl = item.imageUrl.startsWith('http')
+                  ? item.imageUrl
+                  : `${API_BASE}${item.imageUrl}`;
+                return (
+                  <div key={item.id} className="col-md-6 col-lg-4">
+                    <div className="ts-gallery-card">
+                      <div
+                        className="ts-gallery-thumb"
+                        onClick={() =>
+                          setPreviewItem({
+                            src: fullImgUrl,
+                            title: item.title,
+                            category: item.category || 'Construction',
+                            subtitle: item.description,
+                          })
+                        }
+                      >
+                        <img src={fullImgUrl} alt={item.title} />
+                        <span className="ts-cat-tag">{item.category || 'Construction'}</span>
+                        <div className="ts-gallery-zoom">
+                          <i className="bi bi-zoom-in"></i>
+                        </div>
+                      </div>
+                      <div className="p-3 p-md-4">
+                        <h5 className="mb-1">{item.title}</h5>
+                        {item.description && (
+                          <p className="small text-muted mb-0">{item.description}</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           )}
         </div>
-      </div>
-      {/* Gallery End */}
+      </section>
+
+      <LightboxModal item={previewItem} onClose={() => setPreviewItem(null)} />
     </>
   );
 };

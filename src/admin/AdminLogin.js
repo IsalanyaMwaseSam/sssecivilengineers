@@ -13,12 +13,11 @@ const AdminLogin = () => {
     e.preventDefault();
     setError('');
     setSubmitting(true);
+
     try {
       const response = await fetch(`${API_BASE}/api/login`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
       });
 
@@ -28,10 +27,10 @@ const AdminLogin = () => {
         localStorage.setItem('token', data.token);
         navigate('/admin/dashboard');
       } else {
-        setError(data.message || 'Login failed');
+        setError(data.message || 'Invalid username or password.');
       }
     } catch (err) {
-      setError('Network error. Please try again later.');
+      setError('Could not connect to the backend server. Please try again.');
       console.error(err);
     } finally {
       setSubmitting(false);
@@ -39,53 +38,71 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="container py-5">
-      <div className="row justify-content-center">
-        <div className="col-md-5">
-          <div className="card mt-5 p-4 shadow rounded">
-            <h3 className="card-title text-center mb-4 text-uppercase">Admin Login</h3>
-            <div className="card-body">
+    <section className="ts-admin-shell d-flex align-items-center">
+      <div className="container">
+        <div className="row justify-content-center">
+          <div className="col-12 col-sm-10 col-md-7 col-lg-5">
+            <div className="bg-white rounded-3 border p-4 p-md-5" style={{ boxShadow: 'var(--ts-shadow-md)' }}>
+              <div className="text-center mb-4">
+                <div
+                  className="ts-brand-mark mx-auto mb-3"
+                  style={{ width: '52px', height: '52px', fontSize: '1.4rem' }}
+                >
+                  <i className="bi bi-shield-lock-fill"></i>
+                </div>
+                <h3 className="mb-1">Admin Portal</h3>
+                <p className="small text-muted mb-0">
+                  Sign in to manage gallery photos and client inquiries.
+                </p>
+              </div>
+
               <form onSubmit={handleSubmit}>
-                {error && <div className="alert alert-danger mb-3 rounded-pill">{error}</div>}
+                {error && (
+                  <div className="alert alert-danger py-2 px-3 small mb-3" role="alert">
+                    {error}
+                  </div>
+                )}
+
                 <div className="mb-3">
-                  <label htmlFor="usernameInput" className="form-label visually-hidden">Username</label>
+                  <label htmlFor="usernameInput" className="form-label small fw-semibold mb-1">
+                    Username
+                  </label>
                   <input
                     type="text"
-                    className="form-control form-control-lg rounded-pill px-4 py-3 border-0 shadow-sm"
-                    style={{ backgroundColor: '#f0f0f0' }}
+                    className="ts-input"
                     id="usernameInput"
-                    placeholder="Username"
+                    placeholder="Enter username"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     required
                   />
                 </div>
+
                 <div className="mb-4">
-                  <label htmlFor="passwordInput" className="form-label visually-hidden">Password</label>
+                  <label htmlFor="passwordInput" className="form-label small fw-semibold mb-1">
+                    Password
+                  </label>
                   <input
                     type="password"
-                    className="form-control form-control-lg rounded-pill px-4 py-3 border-0 shadow-sm"
-                    style={{ backgroundColor: '#f0f0f0' }}
+                    className="ts-input"
                     id="passwordInput"
-                    placeholder="Password"
+                    placeholder="Enter password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
                   />
                 </div>
-                <button
-                  type="submit"
-                  className="btn btn-primary w-100 py-3 rounded-pill text-uppercase fs-6"
-                  disabled={submitting}
-                >
-                  {submitting ? 'Logging in...' : 'Login'}
+
+                <button type="submit" className="btn-ts-primary w-100" disabled={submitting}>
+                  <span>{submitting ? 'Signing in...' : 'Sign In'}</span>
+                  <i className="bi bi-box-arrow-in-right"></i>
                 </button>
               </form>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

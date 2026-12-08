@@ -3,6 +3,6 @@ import App from './App';
 
 test('renders company brand in navigation', () => {
   render(<App />);
-  const brandElement = screen.getByText(/TRIPLE S CIVIL ENGINEERS LTD/i);
+  const brandElement = screen.getAllByText(/TRIPLE S CIVIL ENGINEERS/i)[0];
   expect(brandElement).toBeInTheDocument();
 });
