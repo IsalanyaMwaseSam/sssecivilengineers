@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { COMPANY_INFO } from '../../data/siteData';
+import { useSite } from '../../context/SiteContext';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home', end: true },
@@ -10,12 +10,13 @@ const NAV_ITEMS = [
   { to: '/gallery', label: 'Gallery' },
   { to: '/team', label: 'Team' },
   { to: '/testimonial', label: 'Reviews' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/contact', label: 'Consultation' },
 ];
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const { settings, whatsappUrl } = useSite();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -30,20 +31,20 @@ const Header = () => {
             <div className="d-flex align-items-center gap-4">
               <span>
                 <i className="bi bi-geo-alt-fill text-primary me-2"></i>
-                {COMPANY_INFO.location}
+                {settings.location}
               </span>
-              <a href={COMPANY_INFO.phoneHref}>
+              <a href={settings.phoneHref}>
                 <i className="bi bi-telephone-fill text-primary me-2"></i>
-                {COMPANY_INFO.phoneDisplay}
+                {settings.phoneDisplay}
               </a>
               <span>
                 <i className="bi bi-clock-fill text-primary me-2"></i>
-                {COMPANY_INFO.hours}
+                {settings.hours}
               </span>
             </div>
             <div className="d-flex align-items-center gap-3">
               <a
-                href={COMPANY_INFO.whatsappUrl}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="d-inline-flex align-items-center gap-1"
@@ -70,8 +71,8 @@ const Header = () => {
                 <i className="bi bi-building"></i>
               </span>
               <span>
-                TRIPLE S CIVIL ENGINEERS
-                <span className="ts-brand-sub">Expendable Civil Engineers Ltd</span>
+                {settings.shortName}
+                <span className="ts-brand-sub">{settings.companyName}</span>
               </span>
             </Link>
 
@@ -102,7 +103,7 @@ const Header = () => {
 
                 <div className="d-flex flex-column flex-lg-row gap-2 ms-lg-3 mt-2 mt-lg-0">
                   <Link to="/contact" className="btn-ts-primary py-2 px-3">
-                    <span>Get A Quote</span>
+                    <span>Free Quote</span>
                     <i className="bi bi-arrow-right"></i>
                   </Link>
                   <Link

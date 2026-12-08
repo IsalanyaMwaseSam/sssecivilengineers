@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import Carousel from './components/layout/Carousel';
 import InquiryForm from './components/common/InquiryForm';
@@ -6,18 +6,23 @@ import LightboxModal from './components/common/LightboxModal';
 import TestimonialSection from './components/common/TestimonialSection';
 import ProcessTimeline from './components/common/ProcessTimeline';
 import ProjectEstimator from './components/common/ProjectEstimator';
-import { SERVICES, PROJECTS, TEAM_MEMBERS, COMPANY_INFO } from './data/siteData';
-
-const PROJECT_CATEGORIES = ['All', 'Construction', 'Renovation', 'Design & Finishing'];
+import { SERVICES, TEAM_MEMBERS } from './data/siteData';
+import { useSite, resolveImageUrl } from './context/SiteContext';
 
 const Home = () => {
+  const { settings, projects, whatsappUrl } = useSite();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [previewItem, setPreviewItem] = useState(null);
 
+  const projectCategories = useMemo(() => {
+    const cats = new Set(projects.map((p) => p.category || 'Construction'));
+    return ['All', ...Array.from(cats)];
+  }, [projects]);
+
   const filteredProjects =
     selectedCategory === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === selectedCategory);
+      ? projects
+      : projects.filter((p) => (p.category || 'Construction') === selectedCategory);
 
   return (
     <>
@@ -28,24 +33,18 @@ const Home = () => {
         <div className="container">
           <div className="row g-4 g-lg-5 align-items-center">
             <div className="col-lg-6">
-              <span className="ts-eyebrow">About Triple S</span>
-              <h2 className="ts-section-heading">
-                Engineering Precision Paired With <span className="text-primary">Modern Craftsmanship</span>
-              </h2>
-              <p className="mb-3">
-                At {COMPANY_INFO.name}, we combine structural engineering discipline with modern
-                architectural finishes. From site layout and reinforced concrete to turnkey interior
-                finishing, every phase is supervised for safety, durability, and budget clarity.
-              </p>
+              <span className="ts-eyebrow">About Us</span>
+              <h2 className="ts-section-heading">{settings.aboutHeading}</h2>
+              <p className="mb-3">{settings.aboutBody}</p>
 
               <div className="row g-2 my-3">
                 {[
-                  'Strategic Project Planning',
-                  'Qualified Civil Engineers',
-                  'Transparent BOQ & Materials',
-                  'On-Schedule Site Delivery',
-                  'Modern Finishing & Detail',
-                  'Residential & Commercial Builds',
+                  'Clear budgets before we start',
+                  'Qualified Ugandan civil engineers',
+                  'Honest material buying',
+                  'Regular WhatsApp photo updates',
+                  'Neat plumbing, wiring & finishes',
+                  'Homes, rentals & offices',
                 ].map((point) => (
                   <div key={point} className="col-sm-6">
                     <div className="d-flex align-items-center gap-2 fw-semibold small">
@@ -62,7 +61,7 @@ const Home = () => {
                   <i className="bi bi-arrow-right"></i>
                 </Link>
                 <a
-                  href={COMPANY_INFO.whatsappUrl}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ts-whatsapp"
@@ -79,20 +78,28 @@ const Home = () => {
                   src="/img/IMG-20240623-WA0246.jpg"
                   alt="Triple S civil engineer supervising structural steelwork on site"
                   className="img-fluid w-100 rounded-3"
-                  style={{ height: '360px', objectFit: 'cover', objectPosition: 'center 20%', boxShadow: 'var(--ts-shadow-lg)' }}
+                  style={{
+                    height: '360px',
+                    objectFit: 'cover',
+                    objectPosition: 'center 20%',
+                    boxShadow: 'var(--ts-shadow-lg)',
+                  }}
                 />
                 <div
                   className="position-absolute bottom-0 start-0 m-3 p-3 rounded-3 text-white"
                   style={{
                     background: 'rgba(11, 18, 33, 0.9)',
                     backdropFilter: 'blur(8px)',
-                    maxWidth: '260px',
+                    maxWidth: '270px',
                   }}
                 >
-                  <div className="fw-bold text-primary text-uppercase" style={{ fontSize: '0.68rem', letterSpacing: '0.08em' }}>
+                  <div
+                    className="fw-bold text-primary text-uppercase"
+                    style={{ fontSize: '0.68rem', letterSpacing: '0.08em' }}
+                  >
                     Our Promise
                   </div>
-                  <div className="small">“{COMPANY_INFO.tagline}”</div>
+                  <div className="small">“{settings.tagline}”</div>
                 </div>
               </div>
             </div>
@@ -105,13 +112,13 @@ const Home = () => {
         <div className="container">
           <div className="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
             <div>
-              <span className="ts-eyebrow">What We Do</span>
+              <span className="ts-eyebrow">Our Services</span>
               <h2 className="ts-section-heading mb-0">
-                Comprehensive <span className="text-primary">Construction</span> Services
+                What We Can <span className="text-primary">Build For You</span>
               </h2>
             </div>
             <Link to="/service" className="btn-ts-dark">
-              <span>All Services</span>
+              <span>See All Services</span>
               <i className="bi bi-arrow-right"></i>
             </Link>
           </div>
@@ -134,7 +141,7 @@ const Home = () => {
                       to="/contact"
                       className="fw-semibold small text-primary d-inline-flex align-items-center gap-1"
                     >
-                      <span>Request Quote</span>
+                      <span>Ask for a Quote</span>
                       <i className="bi bi-arrow-right"></i>
                     </Link>
                   </div>
@@ -145,28 +152,27 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 4-Step Engineering Process */}
+      {/* 4-Step Process */}
       <ProcessTimeline />
 
-      {/* Interactive Scope & Timeline Planner */}
+      {/* Build Planner */}
       <ProjectEstimator />
 
-      {/* Portfolio Projects */}
+      {/* Live Portfolio Projects */}
       <section className="ts-section">
         <div className="container">
           <div className="text-center mx-auto mb-4" style={{ maxWidth: '580px' }}>
-            <span className="ts-eyebrow">Our Portfolio</span>
+            <span className="ts-eyebrow">Our Recent Work</span>
             <h2 className="ts-section-heading">
-              Featured <span className="text-primary">Engineering</span> Projects
+              Projects We Have <span className="text-primary">Completed</span>
             </h2>
             <p className="ts-section-sub mx-auto mb-0">
-              Explore residential villas, commercial upgrades, and architectural finishing delivered
-              across Uganda.
+              Real houses, rentals, renovations, and finishing done for clients across Uganda.
             </p>
           </div>
 
           <div className="d-flex flex-wrap justify-content-center gap-2 mb-4">
-            {PROJECT_CATEGORIES.map((cat) => (
+            {projectCategories.map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -179,42 +185,47 @@ const Home = () => {
           </div>
 
           <div className="row g-3 g-md-4">
-            {filteredProjects.map((project) => (
-              <div key={project.id} className="col-md-6 col-lg-4">
-                <div className="ts-gallery-card">
-                  <div
-                    className="ts-gallery-thumb"
-                    onClick={() =>
-                      setPreviewItem({
-                        src: project.image,
-                        title: project.title,
-                        category: project.category,
-                        subtitle: `${project.location} — ${project.description}`,
-                      })
-                    }
-                  >
-                    <img src={project.image} alt={project.title} />
-                    <span className="ts-cat-tag">{project.category}</span>
-                    <div className="ts-gallery-zoom">
-                      <i className="bi bi-zoom-in"></i>
+            {filteredProjects.map((project) => {
+              const imgUrl = resolveImageUrl(project.image);
+              return (
+                <div key={project.id} className="col-md-6 col-lg-4">
+                  <div className="ts-gallery-card">
+                    <div
+                      className="ts-gallery-thumb"
+                      onClick={() =>
+                        setPreviewItem({
+                          src: imgUrl,
+                          title: project.title,
+                          category: project.category,
+                          subtitle: `${project.location}${project.description ? ` — ${project.description}` : ''}`,
+                        })
+                      }
+                    >
+                      <img src={imgUrl} alt={project.title} />
+                      <span className="ts-cat-tag">{project.category}</span>
+                      <div className="ts-gallery-zoom">
+                        <i className="bi bi-zoom-in"></i>
+                      </div>
                     </div>
-                  </div>
-                  <div className="p-3 d-flex flex-column flex-grow-1">
-                    <h6 className="mb-1">{project.title}</h6>
-                    <div className="small text-primary fw-semibold mb-2" style={{ fontSize: '0.78rem' }}>
-                      <i className="bi bi-geo-alt-fill me-1"></i>
-                      {project.location}
+                    <div className="p-3 d-flex flex-column flex-grow-1">
+                      <h6 className="mb-1">{project.title}</h6>
+                      {project.location && (
+                        <div className="small text-primary fw-semibold mb-2" style={{ fontSize: '0.78rem' }}>
+                          <i className="bi bi-geo-alt-fill me-1"></i>
+                          {project.location}
+                        </div>
+                      )}
+                      <p className="small text-muted mb-0">{project.description}</p>
                     </div>
-                    <p className="small text-muted mb-0">{project.description}</p>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="text-center mt-4">
             <Link to="/gallery" className="btn-ts-primary">
-              <span>View Live Photo Gallery</span>
+              <span>See More Site Photos</span>
               <i className="bi bi-images"></i>
             </Link>
           </div>
@@ -226,9 +237,9 @@ const Home = () => {
         <div className="container">
           <div className="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
             <div>
-              <span className="ts-eyebrow">Our Leadership</span>
+              <span className="ts-eyebrow">Our Engineers</span>
               <h2 className="ts-section-heading text-white mb-0">
-                Meet Our <span className="text-primary">Engineering</span> Team
+                Meet the <span className="text-primary">Team</span> Behind Every Build
               </h2>
             </div>
             <Link to="/team" className="btn-ts-outline-light">
@@ -269,7 +280,7 @@ const Home = () => {
                         className="small fw-semibold text-success d-inline-flex align-items-center gap-1"
                       >
                         <i className="fab fa-whatsapp"></i>
-                        <span>Connect on WhatsApp</span>
+                        <span>Chat on WhatsApp</span>
                       </a>
                     )}
                   </div>
@@ -283,29 +294,33 @@ const Home = () => {
       {/* Testimonials */}
       <TestimonialSection />
 
-      {/* Direct Quote / Inquiry CTA */}
+      {/* Direct Consultation Section */}
       <section className="ts-section">
         <div className="container">
           <div className="row g-4 g-lg-5 align-items-center">
             <div className="col-lg-5">
-              <span className="ts-eyebrow">Start Your Build</span>
+              <span className="ts-eyebrow">Free Consultation</span>
               <h2 className="ts-section-heading">
-                Ready to Discuss Your <span className="text-primary">Next Project?</span>
+                Have a Plot or Building Idea? <span className="text-primary">Let’s Talk.</span>
               </h2>
               <p className="text-muted small mb-4">
-                Share your plot location, drawings, or renovation goals and our engineers will
-                prepare a clear estimate and construction roadmap.
+                Whether you want to build a new home, put up rentals, or renovate an older house,
+                our engineers will advise you honestly on the plan, materials, and total cost.
               </p>
               <div className="d-flex flex-column gap-2 small">
                 <div className="d-flex align-items-center gap-2">
                   <i className="bi bi-telephone-fill text-primary"></i>
-                  <a href={COMPANY_INFO.phoneHref} className="fw-semibold text-dark">
-                    {COMPANY_INFO.phoneDisplay}
+                  <a href={settings.phoneHref} className="fw-semibold text-dark">
+                    {settings.phoneDisplay}
                   </a>
                 </div>
                 <div className="d-flex align-items-center gap-2">
                   <i className="bi bi-geo-alt-fill text-primary"></i>
-                  <span>{COMPANY_INFO.location}</span>
+                  <span>{settings.location}</span>
+                </div>
+                <div className="d-flex align-items-center gap-2">
+                  <i className="bi bi-clock-fill text-primary"></i>
+                  <span>{settings.hours}</span>
                 </div>
               </div>
             </div>

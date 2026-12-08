@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { COMPANY_INFO } from '../../data/siteData';
+import { useSite } from '../../context/SiteContext';
 
 const Footer = () => {
   const [showTop, setShowTop] = useState(false);
+  const { settings, whatsappUrl } = useSite();
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 320);
@@ -22,17 +23,17 @@ const Footer = () => {
                   <i className="bi bi-building"></i>
                 </span>
                 <span>
-                  TRIPLE S CIVIL ENGINEERS
-                  <span className="ts-brand-sub">Expendable Civil Engineers Ltd</span>
+                  {settings.shortName}
+                  <span className="ts-brand-sub">{settings.companyName}</span>
                 </span>
               </Link>
               <p className="mb-3 small" style={{ color: '#94a3b8' }}>
-                {COMPANY_INFO.tagline} Delivering reliable building construction, architectural
-                design, plumbing, electrical works, and renovations across Uganda.
+                {settings.tagline} We build homes, commercial buildings, house plans, plumbing,
+                electrical work, and renovations across Uganda.
               </p>
               <div className="d-flex flex-wrap gap-2 mt-3">
                 <a
-                  href={COMPANY_INFO.whatsappUrl}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ts-whatsapp py-2 px-3 small"
@@ -40,7 +41,7 @@ const Footer = () => {
                   <i className="fab fa-whatsapp"></i>
                   <span>WhatsApp Us</span>
                 </a>
-                <a href={COMPANY_INFO.phoneHref} className="btn-ts-outline-light py-2 px-3 small">
+                <a href={settings.phoneHref} className="btn-ts-outline-light py-2 px-3 small">
                   <i className="bi bi-telephone"></i>
                   <span>Call Office</span>
                 </a>
@@ -48,46 +49,52 @@ const Footer = () => {
             </div>
 
             <div className="col-lg-2 col-6">
-              <h5>Company</h5>
+              <h5>Pages</h5>
               <ul className="list-unstyled d-flex flex-column gap-2 small mb-0">
                 <li><Link to="/">Home</Link></li>
                 <li><Link to="/about">About Us</Link></li>
                 <li><Link to="/service">Our Services</Link></li>
-                <li><Link to="/project">Projects</Link></li>
+                <li><Link to="/project">Our Work</Link></li>
                 <li><Link to="/gallery">Photo Gallery</Link></li>
               </ul>
             </div>
 
             <div className="col-lg-2 col-6">
-              <h5>Explore</h5>
+              <h5>Quick Links</h5>
               <ul className="list-unstyled d-flex flex-column gap-2 small mb-0">
-                <li><Link to="/team">Meet The Team</Link></li>
+                <li><Link to="/team">Our Team</Link></li>
                 <li><Link to="/testimonial">Client Reviews</Link></li>
-                <li><Link to="/contact">Get A Quote</Link></li>
+                <li><Link to="/contact">Book Consultation</Link></li>
                 <li><Link to="/admin/login">Admin Login</Link></li>
               </ul>
             </div>
 
             <div className="col-lg-4 col-md-6">
-              <h5>Office & Contact</h5>
+              <h5>Talk to Us</h5>
               <ul className="list-unstyled d-flex flex-column gap-2 small mb-0">
                 <li className="d-flex align-items-start gap-2">
                   <i className="bi bi-geo-alt-fill text-primary mt-1"></i>
-                  <span>{COMPANY_INFO.location}</span>
+                  <span>{settings.location}</span>
                 </li>
                 <li className="d-flex align-items-start gap-2">
                   <i className="bi bi-telephone-fill text-primary mt-1"></i>
-                  <a href={COMPANY_INFO.phoneHref}>{COMPANY_INFO.phoneDisplay}</a>
+                  <a href={settings.phoneHref}>{settings.phoneDisplay}</a>
                 </li>
                 <li className="d-flex align-items-start gap-2">
                   <i className="fab fa-whatsapp text-success mt-1"></i>
-                  <a href={COMPANY_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer">
-                    {COMPANY_INFO.whatsappDisplay}
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    {settings.whatsappDisplay}
                   </a>
                 </li>
+                {settings.email && (
+                  <li className="d-flex align-items-start gap-2">
+                    <i className="bi bi-envelope-fill text-primary mt-1"></i>
+                    <a href={`mailto:${settings.email}`}>{settings.email}</a>
+                  </li>
+                )}
                 <li className="d-flex align-items-start gap-2">
                   <i className="bi bi-clock-fill text-primary mt-1"></i>
-                  <span>{COMPANY_INFO.hours}</span>
+                  <span>{settings.hours}</span>
                 </li>
               </ul>
             </div>
@@ -99,10 +106,10 @@ const Footer = () => {
             <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 text-center text-md-start">
               <p className="mb-0">
                 &copy; {new Date().getFullYear()}{' '}
-                <strong className="text-white">{COMPANY_INFO.name}</strong>. All Rights Reserved.
+                <strong className="text-white">{settings.companyName}</strong>. All Rights Reserved.
               </p>
               <p className="mb-0">
-                Crafted by{' '}
+                Website by{' '}
                 <a
                   href="https://stechnologies.netlify.app"
                   target="_blank"
@@ -130,12 +137,12 @@ const Footer = () => {
 
       {/* Mobile Quick-Action Bottom Dock */}
       <nav className="ts-mobile-dock d-md-none" aria-label="Quick contact actions">
-        <a href={COMPANY_INFO.phoneHref} className="ts-dock-btn">
+        <a href={settings.phoneHref} className="ts-dock-btn">
           <i className="bi bi-telephone-fill"></i>
           <span>Call</span>
         </a>
         <a
-          href={COMPANY_INFO.whatsappUrl}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="ts-dock-btn ts-dock-btn-wa"
@@ -144,8 +151,8 @@ const Footer = () => {
           <span>WhatsApp</span>
         </a>
         <Link to="/contact" className="ts-dock-btn ts-dock-btn-quote">
-          <i className="bi bi-file-earmark-text"></i>
-          <span>Quote</span>
+          <i className="bi bi-calendar2-check"></i>
+          <span>Consult</span>
         </Link>
       </nav>
     </>

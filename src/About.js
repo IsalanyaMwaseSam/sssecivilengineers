@@ -2,38 +2,41 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import PageHero from './components/common/PageHero';
 import ProcessTimeline from './components/common/ProcessTimeline';
-import { COMPANY_INFO, COMPANY_STATS } from './data/siteData';
+import { COMPANY_STATS } from './data/siteData';
+import { useSite } from './context/SiteContext';
 
 const VALUES = [
   {
     icon: 'bi-shield-check',
-    title: 'Structural Safety First',
-    text: 'Every foundation, reinforcement beam, and roof truss follows strict civil engineering standards.',
+    title: 'Strong & Safe Work',
+    text: 'We use proper cement mixes, tested steel bars, and right foundation depths — never cutting corners.',
   },
   {
     icon: 'bi-calendar2-check',
-    title: 'Reliable Timelines',
-    text: 'Clear construction schedules, transparent progress updates, and disciplined on-site supervision.',
+    title: 'Finished on Time',
+    text: 'We agree on a realistic schedule and send you regular site photos so you always know how work is moving.',
   },
   {
     icon: 'bi-cash-stack',
-    title: 'Honest Costing',
-    text: 'Detailed bills of quantities and zero hidden surprises from groundbreaking to handover.',
+    title: 'Honest Budgeting',
+    text: 'Every bag of cement, iron sheet, and labour cost is written down clearly before we begin.',
   },
   {
     icon: 'bi-award',
-    title: 'Craftsmanship & Finish',
-    text: 'Modern architectural finishing, stone cladding, plumbing, and electrical installations built to last.',
+    title: 'Neat Finishing',
+    text: 'Clean walls, straight tiles, leak-free roofs, safe wiring, and smart compound work you will be proud of.',
   },
 ];
 
 const About = () => {
+  const { settings } = useSite();
+
   return (
     <>
       <PageHero
         title="About Us"
         breadcrumb="About"
-        subtitle="Building durable residential, commercial, and industrial structures across Uganda with engineering precision."
+        subtitle="Honest builders and civil engineers helping families and businesses build across Uganda."
       />
 
       <section className="ts-section">
@@ -41,18 +44,12 @@ const About = () => {
           <div className="row g-4 g-lg-5 align-items-center">
             <div className="col-lg-6">
               <span className="ts-eyebrow">Who We Are</span>
-              <h2 className="ts-section-heading">
-                Engineering Structures That Stand the <span className="text-primary">Test of Time</span>
-              </h2>
-              <p className="mb-3">
-                {COMPANY_INFO.name} is a Ugandan civil engineering and building construction firm
-                headquartered in {COMPANY_INFO.location}. We partner with homeowners, developers,
-                and institutions to turn architectural visions into safe, high-value properties.
-              </p>
-              <p className="text-muted mb-4">
-                Whether you are starting from bare land with architectural plans or renovating an
-                existing building, our engineers oversee every technical detail—structural work,
-                plumbing, electrical systems, roofing, pools, and compound landscaping.
+              <h2 className="ts-section-heading">{settings.aboutHeading}</h2>
+              <p className="mb-3">{settings.aboutBody}</p>
+              <p className="text-muted small mb-4">
+                Based in {settings.location}, {settings.companyName} handles everything under one
+                team — house plans, foundations, walling, roofing, plumbing, electrical wiring,
+                stone cladding, swimming pools, and compound paving.
               </p>
 
               <div className="row g-3 mb-4">
@@ -67,7 +64,7 @@ const About = () => {
               </div>
 
               <Link to="/contact" className="btn-ts-primary">
-                <span>Schedule a Site Consultation</span>
+                <span>Book a Free Site Visit</span>
                 <i className="bi bi-arrow-right"></i>
               </Link>
             </div>
@@ -77,7 +74,12 @@ const About = () => {
                 src="/img/IMG-20240623-WA0246.jpg"
                 alt="Triple S civil engineer supervising structural steelwork on site"
                 className="img-fluid w-100 rounded-3"
-                style={{ height: '400px', objectFit: 'cover', objectPosition: 'center 20%', boxShadow: 'var(--ts-shadow-lg)' }}
+                style={{
+                  height: '400px',
+                  objectFit: 'cover',
+                  objectPosition: 'center 20%',
+                  boxShadow: 'var(--ts-shadow-lg)',
+                }}
               />
             </div>
           </div>
@@ -86,10 +88,10 @@ const About = () => {
 
       <section className="ts-section ts-section-surface">
         <div className="container">
-          <div className="text-center mx-auto mb-5" style={{ maxWidth: '620px' }}>
-            <span className="ts-eyebrow">Why Choose Us</span>
+          <div className="text-center mx-auto mb-5" style={{ maxWidth: '600px' }}>
+            <span className="ts-eyebrow">Why Clients Trust Us</span>
             <h2 className="ts-section-heading">
-              Our Core <span className="text-primary">Engineering</span> Values
+              How We Protect Your <span className="text-primary">Investment</span>
             </h2>
           </div>
 
