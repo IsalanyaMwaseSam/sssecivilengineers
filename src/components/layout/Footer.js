@@ -69,7 +69,14 @@ const Footer = () => {
       {/* Footer End */}
 
       {/* Back to Top */}
-      <a href="#" className="btn btn-lg btn-primary btn-lg-square back-to-top"><i className="bi bi-arrow-up"></i></a>
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        className="btn btn-lg btn-primary btn-lg-square back-to-top"
+        aria-label="Back to top"
+      >
+        <i className="bi bi-arrow-up"></i>
+      </button>
     </>
   );
 };

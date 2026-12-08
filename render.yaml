@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sssecivilengineers
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./build
+    envVars:
+      - key: REACT_APP_API_BASE_URL
+        value: https://tripple-s-backend.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

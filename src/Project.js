@@ -26,13 +26,13 @@ const Project = () => {
             <div className="d-inline-block bg-white text-center p-3 mb-4 rounded shadow">
               <ul className="list-inline mb-0" id="portfolio-flters">
                 <li className="btn btn-outline-primary bg-white p-2 mx-1 mb-3 rounded-pill" data-filter=".first">
-                  <img src="/img/IMG-20240623-WA0157.jpg" style={{ width: '100px', height: '60px' }} className="img-fluid rounded" alt="Construction category filter image" />
+                  <img src="/img/IMG-20240623-WA0157.jpg" style={{ width: '100px', height: '60px' }} className="img-fluid rounded" alt="Construction category filter" />
                   <div className="position-absolute top-0 start-0 end-0 bottom-0 m-1 d-flex align-items-center justify-content-center" style={{ background: 'rgba(4, 15, 40, .3)' }}>
                     <h6 className="text-white text-uppercase m-0">Construction</h6>
                   </div>
                 </li>
                 <li className="btn btn-outline-primary bg-white p-2 mx-1 mb-3 rounded-pill" data-filter=".second">
-                  <img src="/img/portfolio-3.jpg" style={{ width: '100px', height: '60px' }} className="img-fluid rounded" alt="Renovation category filter image" />
+                  <img src="/img/portfolio-3.jpg" style={{ width: '100px', height: '60px' }} className="img-fluid rounded" alt="Renovation category filter" />
                   <div className="position-absolute top-0 start-0 end-0 bottom-0 m-1 d-flex align-items-center justify-content-center" style={{ background: 'rgba(4, 15, 40, .3)' }}>
                     <h6 className="text-white text-uppercase m-0">Renovation</h6>
                   </div>

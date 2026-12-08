@@ -23,7 +23,7 @@ const Testimonial = () => {
         </div>
         <div className="row gx-0 align-items-center">
           <div className="col-xl-4 col-lg-5 d-none d-lg-block">
-            <img className="img-fluid w-100 h-100 rounded" src="/img/testimonial.jpg" alt="Testimonial section background image" />
+            <img className="img-fluid w-100 h-100 rounded" src="/img/testimonial.jpg" alt="Happy client testimonial" />
           </div>
           <div className="col-xl-8 col-lg-7 col-md-12">
             <div className="testimonial bg-light p-4 rounded shadow">
