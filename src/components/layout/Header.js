@@ -8,8 +8,7 @@ const NAV_ITEMS = [
   { to: '/service', label: 'Services' },
   { to: '/project', label: 'Projects' },
   { to: '/gallery', label: 'Gallery' },
-  { to: '/team', label: 'Team' },
-  { to: '/testimonial', label: 'Reviews' },
+  { to: '/portal', label: 'Client Portal' },
   { to: '/contact', label: 'Consultation' },
 ];
 
@@ -52,6 +51,11 @@ const Header = () => {
                 <i className="fab fa-whatsapp text-success"></i>
                 <span>WhatsApp</span>
               </a>
+              <span className="opacity-25">|</span>
+              <Link to="/track" className="d-inline-flex align-items-center gap-1">
+                <i className="bi bi-geo-fill text-primary"></i>
+                <span>Track Build</span>
+              </Link>
               <span className="opacity-25">|</span>
               <Link to="/admin/login" className="d-inline-flex align-items-center gap-1">
                 <i className="bi bi-shield-lock"></i>

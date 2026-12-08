@@ -1,31 +1,63 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { API_BASE, parseJsonSafe } from '../config';
-import { COMPANY_INFO, PROJECTS as DEFAULT_PROJECTS } from '../data/siteData';
+import {
+  COMPANY_INFO,
+  PROJECTS as DEFAULT_PROJECTS,
+  TESTIMONIALS as DEFAULT_TESTIMONIALS,
+  TEAM_MEMBERS as DEFAULT_TEAM,
+} from '../data/siteData';
 
 export const THEME_PRESETS = [
+  { id: 'navy-amber', name: 'Navy & Builder Amber', primaryColor: '#d97706', darkColor: '#0b1221' },
+  { id: 'forest-gold', name: 'Forest Green & Gold', primaryColor: '#ca8a04', darkColor: '#0f2419' },
+  { id: 'charcoal-copper', name: 'Charcoal & Copper', primaryColor: '#c2410c', darkColor: '#171717' },
+  { id: 'slate-blue', name: 'Deep Slate & Sky', primaryColor: '#0284c7', darkColor: '#0f172a' },
+];
+
+const DEFAULT_HOUSE_PLANS = [
   {
-    id: 'navy-amber',
-    name: 'Navy & Builder Amber',
-    primaryColor: '#d97706',
-    darkColor: '#0b1221',
+    id: 1,
+    title: '3-Bedroom Family Bungalow',
+    bedrooms: '3 Bedrooms • 2 Bathrooms',
+    plotSize: 'Fits 50 × 100 ft plot',
+    estimatedTime: '4 – 6 Months',
+    estimatedBudget: 'UGX 110M – 160M',
+    image: '/img/IMG-20240623-WA0157.jpg',
+    description:
+      'Smart, practical single-storey home with spacious sitting room, open kitchen, master ensuite, and front veranda.',
   },
   {
-    id: 'forest-gold',
-    name: 'Forest Green & Gold',
-    primaryColor: '#ca8a04',
-    darkColor: '#0f2419',
+    id: 2,
+    title: '4-Bedroom Modern Two-Storey Home',
+    bedrooms: '4 Bedrooms • 4 Bathrooms',
+    plotSize: 'Fits 50 × 100 ft or 100 × 100 ft',
+    estimatedTime: '7 – 10 Months',
+    estimatedBudget: 'UGX 240M – 360M',
+    image: '/img/IMG-20240623-WA0018.jpg',
+    description:
+      'Executive double-storey residence with upstairs family lounge, wide balconies, and parking space for 3 cars.',
   },
   {
-    id: 'charcoal-copper',
-    name: 'Charcoal & Copper',
-    primaryColor: '#c2410c',
-    darkColor: '#171717',
+    id: 3,
+    title: '6-Unit Rental / Apartment Block',
+    bedrooms: '6 Self-Contained Units (1–2 Bed)',
+    plotSize: 'Fits 50 × 100 ft plot',
+    estimatedTime: '6 – 9 Months',
+    estimatedBudget: 'UGX 220M – 320M',
+    image: '/img/IMG-20240623-WA0081.jpg',
+    description:
+      'Steady rental-income design with separate water/Yaka meters, neat tiled kitchens, and secure perimeter wall.',
   },
   {
-    id: 'slate-blue',
-    name: 'Deep Slate & Sky',
-    primaryColor: '#0284c7',
-    darkColor: '#0f172a',
+    id: 4,
+    title: '2-Bedroom Starter / Retirement Home',
+    bedrooms: '2 Bedrooms • 2 Bathrooms',
+    plotSize: 'Fits 50 × 50 ft or 50 × 100 ft',
+    estimatedTime: '3 – 4 Months',
+    estimatedBudget: 'UGX 70M – 105M',
+    image: '/img/IMG-20240623-WA0248.jpg',
+    description:
+      'Budget-friendly, strong home built for easy future extension without wasting land or materials.',
   },
 ];
 
@@ -104,6 +136,9 @@ export function resolveImageUrl(url) {
 const SiteContext = createContext({
   settings: DEFAULT_SETTINGS,
   projects: DEFAULT_PROJECTS,
+  housePlans: DEFAULT_HOUSE_PLANS,
+  testimonials: DEFAULT_TESTIMONIALS,
+  teamMembers: DEFAULT_TEAM,
   whatsappUrl: COMPANY_INFO.whatsappUrl,
   refreshSiteData: () => {},
 });
@@ -111,12 +146,18 @@ const SiteContext = createContext({
 export const SiteProvider = ({ children }) => {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [projects, setProjects] = useState(DEFAULT_PROJECTS);
+  const [housePlans, setHousePlans] = useState(DEFAULT_HOUSE_PLANS);
+  const [testimonials, setTestimonials] = useState(DEFAULT_TESTIMONIALS);
+  const [teamMembers, setTeamMembers] = useState(DEFAULT_TEAM);
 
   const refreshSiteData = useCallback(async () => {
     try {
-      const [settingsRes, projectsRes] = await Promise.all([
+      const [settingsRes, projectsRes, plansRes, reviewsRes, teamRes] = await Promise.all([
         fetch(`${API_BASE}/api/settings`),
         fetch(`${API_BASE}/api/projects`),
+        fetch(`${API_BASE}/api/house-plans`),
+        fetch(`${API_BASE}/api/testimonials`),
+        fetch(`${API_BASE}/api/team`),
       ]);
 
       if (settingsRes.ok) {
@@ -125,15 +166,24 @@ export const SiteProvider = ({ children }) => {
           setSettings((prev) => ({ ...prev, ...data }));
         }
       }
-
       if (projectsRes.ok) {
         const pData = await parseJsonSafe(projectsRes);
-        if (Array.isArray(pData) && pData.length > 0) {
-          setProjects(pData);
-        }
+        if (Array.isArray(pData) && pData.length > 0) setProjects(pData);
+      }
+      if (plansRes.ok) {
+        const hpData = await parseJsonSafe(plansRes);
+        if (Array.isArray(hpData) && hpData.length > 0) setHousePlans(hpData);
+      }
+      if (reviewsRes.ok) {
+        const rData = await parseJsonSafe(reviewsRes);
+        if (Array.isArray(rData) && rData.length > 0) setTestimonials(rData);
+      }
+      if (teamRes.ok) {
+        const tData = await parseJsonSafe(teamRes);
+        if (Array.isArray(tData) && tData.length > 0) setTeamMembers(tData);
       }
     } catch (err) {
-      // Keep clean default fallback data if backend is sleeping or offline
+      // Fallback defaults stay active
     }
   }, []);
 
@@ -149,7 +199,17 @@ export const SiteProvider = ({ children }) => {
   const whatsappUrl = `https://wa.me/${cleanWa}`;
 
   return (
-    <SiteContext.Provider value={{ settings, projects, whatsappUrl, refreshSiteData }}>
+    <SiteContext.Provider
+      value={{
+        settings,
+        projects,
+        housePlans,
+        testimonials,
+        teamMembers,
+        whatsappUrl,
+        refreshSiteData,
+      }}
+    >
       {children}
     </SiteContext.Provider>
   );

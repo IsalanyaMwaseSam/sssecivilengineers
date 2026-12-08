@@ -2,13 +2,17 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_BASE, parseJsonSafe } from '../config';
 import { useSite, THEME_PRESETS, resolveImageUrl, applyThemeColors } from '../context/SiteContext';
+import AdminClientsCrm from './AdminClientsCrm';
+import AdminContentManager from './AdminContentManager';
 
 const PROJECT_CATEGORIES = ['Construction', 'Renovation', 'Design & Finishing', 'Civil Works'];
 
 const TABS = [
   { id: 'overview', label: 'Overview & Visits', icon: 'bi-graph-up-arrow' },
+  { id: 'clients', label: 'Clients & Progress', icon: 'bi-people' },
   { id: 'inquiries', label: 'Consultations', icon: 'bi-chat-left-text' },
   { id: 'projects', label: 'Projects CMS', icon: 'bi-building' },
+  { id: 'content', label: 'Plans, Reviews & Team', icon: 'bi-collection' },
   { id: 'settings', label: 'Site & Theme', icon: 'bi-palette' },
   { id: 'security', label: 'Security', icon: 'bi-shield-lock' },
 ];
@@ -555,6 +559,16 @@ const AdminDashboard = () => {
               </div>
             </div>
           </>
+        )}
+
+        {/* TAB: CLIENTS & PROGRESS CRM */}
+        {activeTab === 'clients' && (
+          <AdminClientsCrm onAuthError={handleAuthFailure} onNotify={showToast} />
+        )}
+
+        {/* TAB: PLANS, REVIEWS & TEAM CMS */}
+        {activeTab === 'content' && (
+          <AdminContentManager onAuthError={handleAuthFailure} onNotify={showToast} />
         )}
 
         {/* TAB 2: CONSULTATIONS & INQUIRIES */}

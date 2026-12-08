@@ -6,11 +6,15 @@ import LightboxModal from './components/common/LightboxModal';
 import TestimonialSection from './components/common/TestimonialSection';
 import ProcessTimeline from './components/common/ProcessTimeline';
 import ProjectEstimator from './components/common/ProjectEstimator';
-import { SERVICES, TEAM_MEMBERS } from './data/siteData';
+import HousePlansSection from './components/common/HousePlansSection';
+import BeforeAfterSlider from './components/common/BeforeAfterSlider';
+import DiasporaSection from './components/common/DiasporaSection';
+import FaqSection from './components/common/FaqSection';
+import { SERVICES } from './data/siteData';
 import { useSite, resolveImageUrl } from './context/SiteContext';
 
 const Home = () => {
-  const { settings, projects, whatsappUrl } = useSite();
+  const { settings, projects, teamMembers, whatsappUrl } = useSite();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [previewItem, setPreviewItem] = useState(null);
 
@@ -158,6 +162,12 @@ const Home = () => {
       {/* Build Planner */}
       <ProjectEstimator />
 
+      {/* Before & After Interactive Slider */}
+      <BeforeAfterSlider />
+
+      {/* Ready-to-Build Ugandan House Plans */}
+      <HousePlansSection />
+
       {/* Live Portfolio Projects */}
       <section className="ts-section">
         <div className="container">
@@ -249,8 +259,8 @@ const Home = () => {
           </div>
 
           <div className="row g-3 g-md-4">
-            {TEAM_MEMBERS.map((member) => (
-              <div key={member.name} className="col-sm-6 col-lg-3">
+            {teamMembers.map((member) => (
+              <div key={member.id || member.name} className="col-sm-6 col-lg-3">
                 <div
                   className="rounded-3 overflow-hidden h-100 d-flex flex-column"
                   style={{
@@ -259,7 +269,7 @@ const Home = () => {
                   }}
                 >
                   <img
-                    src={member.image}
+                    src={resolveImageUrl(member.image)}
                     alt={member.name}
                     className="ts-team-img"
                     style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
@@ -293,6 +303,12 @@ const Home = () => {
 
       {/* Testimonials */}
       <TestimonialSection />
+
+      {/* Building From Abroad / Client Portal Highlight */}
+      <DiasporaSection />
+
+      {/* Common Questions */}
+      <FaqSection />
 
       {/* Direct Consultation Section */}
       <section className="ts-section">

@@ -949,3 +949,18 @@ a {
     height: 220px;
   }
 }
+
+@media print {
+  .ts-topbar,
+  .ts-navbar-wrap,
+  .ts-footer,
+  .ts-mobile-dock,
+  .ts-back-to-top {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 0 !important;
+    background: #fff !important;
+  }
+}

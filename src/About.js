@@ -63,10 +63,16 @@ const About = () => {
                 ))}
               </div>
 
-              <Link to="/contact" className="btn-ts-primary">
-                <span>Book a Free Site Visit</span>
-                <i className="bi bi-arrow-right"></i>
-              </Link>
+              <div className="d-flex flex-wrap gap-2">
+                <Link to="/contact" className="btn-ts-primary">
+                  <span>Book a Free Site Visit</span>
+                  <i className="bi bi-arrow-right"></i>
+                </Link>
+                <Link to="/company-profile" className="btn-ts-dark">
+                  <i className="bi bi-file-earmark-pdf"></i>
+                  <span>Company Profile (PDF)</span>
+                </Link>
+              </div>
             </div>
 
             <div className="col-lg-6">

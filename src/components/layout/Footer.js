@@ -62,8 +62,10 @@ const Footer = () => {
             <div className="col-lg-2 col-6">
               <h5>Quick Links</h5>
               <ul className="list-unstyled d-flex flex-column gap-2 small mb-0">
+                <li><Link to="/portal">Client Portal</Link></li>
+                <li><Link to="/track">Track Your Build</Link></li>
                 <li><Link to="/team">Our Team</Link></li>
-                <li><Link to="/testimonial">Client Reviews</Link></li>
+                <li><Link to="/company-profile">Company Profile (PDF)</Link></li>
                 <li><Link to="/contact">Book Consultation</Link></li>
                 <li><Link to="/admin/login">Admin Login</Link></li>
               </ul>
