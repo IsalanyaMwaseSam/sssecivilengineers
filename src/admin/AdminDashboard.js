@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE } from '../config';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -8,10 +9,27 @@ const AdminDashboard = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (!token) {
-      navigate('/admin/login'); // Redirect to login if no token is found
+      navigate('/admin/login');
+      return;
     }
-    // Here you would typically verify the token with your backend
-    // For now, we'll just assume the presence of a token means authenticated
+
+    const verifyToken = async () => {
+      try {
+        const response = await fetch(`${API_BASE}/api/verify`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        if (response.status === 401 || response.status === 403) {
+          localStorage.removeItem('token');
+          navigate('/admin/login');
+        }
+      } catch (err) {
+        console.error('Could not verify session with backend:', err);
+      }
+    };
+
+    verifyToken();
   }, [navigate]);
 
   const handleLogout = () => {
@@ -29,10 +47,7 @@ const AdminDashboard = () => {
 
       <div className="mt-4">
         <button className="btn btn-primary py-2 px-4 rounded-pill me-2" onClick={() => navigate('/admin/gallery')}>Manage Gallery</button>
-        {/* Add more admin options here */}
       </div>
-
-      {/* The GalleryManagement component will be rendered via routing */}
     </div>
   );
 };

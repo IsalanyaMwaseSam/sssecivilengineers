@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 const Header = () => {
   return (
@@ -50,16 +50,16 @@ const Header = () => {
           </button>
           <div className="collapse navbar-collapse" id="navbarCollapse">
             <div className="navbar-nav ms-auto py-0">
-              <Link to="/" className="nav-item nav-link active">Home</Link>
-              <Link to="/about" className="nav-item nav-link">About</Link>
-              <Link to="/service" className="nav-item nav-link">Service</Link>
-              <Link to="/project" className="nav-item nav-link">Project</Link>
-              <Link to="/team" className="nav-item nav-link">Team</Link>
-              <Link to="/testimonial" className="nav-item nav-link">Testimonial</Link>
-              <Link to="/gallery" className="nav-item nav-link">Gallery</Link>
-              <Link to="/contact" className="nav-item nav-link">Contact</Link>
-              <Link to="/admin/login" className="nav-item nav-link">Admin Login</Link>
-              <Link to="/get-a-quote" className="btn btn-primary text-white px-4 ms-3 d-none d-lg-block">Get A Quote <i className="bi bi-arrow-right"></i></Link>
+              <NavLink to="/" end className={({ isActive }) => `nav-item nav-link${isActive ? ' active' : ''}`}>Home</NavLink>
+              <NavLink to="/about" className={({ isActive }) => `nav-item nav-link${isActive ? ' active' : ''}`}>About</NavLink>
+              <NavLink to="/service" className={({ isActive }) => `nav-item nav-link${isActive ? ' active' : ''}`}>Service</NavLink>
+              <NavLink to="/project" className={({ isActive }) => `nav-item nav-link${isActive ? ' active' : ''}`}>Project</NavLink>
+              <NavLink to="/team" className={({ isActive }) => `nav-item nav-link${isActive ? ' active' : ''}`}>Team</NavLink>
+              <NavLink to="/testimonial" className={({ isActive }) => `nav-item nav-link${isActive ? ' active' : ''}`}>Testimonial</NavLink>
+              <NavLink to="/gallery" className={({ isActive }) => `nav-item nav-link${isActive ? ' active' : ''}`}>Gallery</NavLink>
+              <NavLink to="/contact" className={({ isActive }) => `nav-item nav-link${isActive ? ' active' : ''}`}>Contact</NavLink>
+              <NavLink to="/admin/login" className={({ isActive }) => `nav-item nav-link${isActive ? ' active' : ''}`}>Admin Login</NavLink>
+              <Link to="/contact" className="btn btn-primary text-white px-4 ms-3 d-none d-lg-block">Get A Quote <i className="bi bi-arrow-right"></i></Link>
             </div>
           </div>
         </nav>

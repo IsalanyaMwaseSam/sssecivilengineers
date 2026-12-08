@@ -12,7 +12,7 @@ const Carousel = () => {
               <div className="p-3" style={{ maxWidth: '900px' }}>
                 <h4 className="text-white text-uppercase mb-2 fs-5">Trusted & Professional</h4>
                 <h1 className="display-1 text-white mb-md-4">Building Your Visions into Reality</h1>
-                <Link to="/quote" className="btn btn-primary py-2 px-4 mt-2">Get A Quote</Link>
+                <Link to="/contact" className="btn btn-primary py-2 px-4 mt-2">Get A Quote</Link>
               </div>
             </div>
           </div>
@@ -22,7 +22,7 @@ const Carousel = () => {
               <div className="p-3" style={{ maxWidth: '900px' }}>
                 <h4 className="text-white text-uppercase mb-2 fs-5">Trusted & Professional</h4>
                 <h1 className="display-1 text-white mb-md-4">Building Modern & Trustworthy Constructions</h1>
-                <Link to="/quote" className="btn btn-primary py-2 px-4 mt-2">Get A Quote</Link>
+                <Link to="/contact" className="btn btn-primary py-2 px-4 mt-2">Get A Quote</Link>
               </div>
             </div>
           </div>

@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
-const API_BASE = process.env.REACT_APP_API_BASE_URL || "http://localhost:5000";
+import { API_BASE, parseJsonSafe } from '../config';
 
 const AdminLogin = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
+    setSubmitting(true);
     try {
       const response = await fetch(`${API_BASE}/api/login`, {
         method: 'POST',
@@ -20,17 +22,19 @@ const AdminLogin = () => {
         body: JSON.stringify({ username, password }),
       });
 
-      const data = await response.json();
+      const data = await parseJsonSafe(response);
 
-      if (response.ok) {
+      if (response.ok && data.token) {
         localStorage.setItem('token', data.token);
-        navigate('/admin/dashboard'); // Redirect to admin dashboard on successful login
+        navigate('/admin/dashboard');
       } else {
         setError(data.message || 'Login failed');
       }
     } catch (err) {
       setError('Network error. Please try again later.');
       console.error(err);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -47,7 +51,8 @@ const AdminLogin = () => {
                   <label htmlFor="usernameInput" className="form-label visually-hidden">Username</label>
                   <input
                     type="text"
-                    className="form-control form-control-lg rounded-pill px-4 py-3 border-0 shadow-sm" style={{ backgroundColor: '#f0f0f0' }}
+                    className="form-control form-control-lg rounded-pill px-4 py-3 border-0 shadow-sm"
+                    style={{ backgroundColor: '#f0f0f0' }}
                     id="usernameInput"
                     placeholder="Username"
                     value={username}
@@ -59,7 +64,8 @@ const AdminLogin = () => {
                   <label htmlFor="passwordInput" className="form-label visually-hidden">Password</label>
                   <input
                     type="password"
-                    className="form-control form-control-lg rounded-pill px-4 py-3 border-0 shadow-sm" style={{ backgroundColor: '#f0f0f0' }}
+                    className="form-control form-control-lg rounded-pill px-4 py-3 border-0 shadow-sm"
+                    style={{ backgroundColor: '#f0f0f0' }}
                     id="passwordInput"
                     placeholder="Password"
                     value={password}
@@ -67,7 +73,13 @@ const AdminLogin = () => {
                     required
                   />
                 </div>
-                <button type="submit" className="btn btn-primary w-100 py-3 rounded-pill text-uppercase fs-6">Login</button>
+                <button
+                  type="submit"
+                  className="btn btn-primary w-100 py-3 rounded-pill text-uppercase fs-6"
+                  disabled={submitting}
+                >
+                  {submitting ? 'Logging in...' : 'Login'}
+                </button>
               </form>
             </div>
           </div>

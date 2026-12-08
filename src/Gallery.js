@@ -1,37 +1,38 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
-const API_BASE = process.env.REACT_APP_API_BASE_URL || "http://localhost:5000";
+import { API_BASE, parseJsonSafe } from './config';
 
 const Gallery = () => {
   const [galleryItems, setGalleryItems] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
+    const fetchGalleryItems = async () => {
+      try {
+        const response = await fetch(`${API_BASE}/api/gallery`);
+        if (response.ok) {
+          const data = await parseJsonSafe(response);
+          setGalleryItems(Array.isArray(data) ? data : []);
+        } else {
+          setMessage('Failed to fetch gallery items.');
+        }
+      } catch (error) {
+        setMessage('Network error. Could not fetch gallery items.');
+        console.error('Error fetching gallery items:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     fetchGalleryItems();
   }, []);
 
   useEffect(() => {
-    // Re-initialize Lightbox after gallery items are loaded/updated
     if (window.lightbox) {
-      window.lightbox.option({ 'resizeDuration': 200, 'wrapAround': true });
+      window.lightbox.option({ resizeDuration: 200, wrapAround: true });
     }
   }, [galleryItems]);
-
-  const fetchGalleryItems = async () => {
-    try {
-      const response = await fetch(`${API_BASE}/api/gallery`);
-      if (response.ok) {
-        const data = await response.json();
-        setGalleryItems(data);
-      } else {
-        setMessage('Failed to fetch gallery items.');
-      }
-    } catch (error) {
-      setMessage('Network error. Could not fetch gallery items.');
-      console.error('Error fetching gallery items:', error);
-    }
-  };
 
   return (
     <>
@@ -53,7 +54,9 @@ const Gallery = () => {
         </div>
         {message && <div className="alert alert-info text-center">{message}</div>}
         <div className="row g-4 portfolio-container">
-          {galleryItems.length === 0 ? (
+          {loading ? (
+            <p className="text-center">Loading gallery...</p>
+          ) : galleryItems.length === 0 ? (
             <p className="text-center">No gallery items available yet.</p>
           ) : (
             galleryItems.map((item) => (
