@@ -196,7 +196,12 @@ const Home = () => {
 
           <div className="row g-3 g-md-4">
             {filteredProjects.map((project) => {
-              const imgUrl = resolveImageUrl(project.image);
+              const rawList =
+                Array.isArray(project.images) && project.images.length > 0
+                  ? project.images
+                  : [project.image];
+              const resolvedList = rawList.map((u) => resolveImageUrl(u));
+              const imgUrl = resolvedList[0];
               return (
                 <div key={project.id} className="col-md-6 col-lg-4">
                   <div className="ts-gallery-card">
@@ -205,6 +210,8 @@ const Home = () => {
                       onClick={() =>
                         setPreviewItem({
                           src: imgUrl,
+                          images: resolvedList,
+                          startIndex: 0,
                           title: project.title,
                           category: project.category,
                           subtitle: `${project.location}${project.description ? ` — ${project.description}` : ''}`,
@@ -213,6 +220,12 @@ const Home = () => {
                     >
                       <img src={imgUrl} alt={project.title} />
                       <span className="ts-cat-tag">{project.category}</span>
+                      {resolvedList.length > 1 && (
+                        <span className="ts-photo-count-tag">
+                          <i className="bi bi-images"></i>
+                          <span>{resolvedList.length} Photos</span>
+                        </span>
+                      )}
                       <div className="ts-gallery-zoom">
                         <i className="bi bi-zoom-in"></i>
                       </div>
@@ -226,6 +239,54 @@ const Home = () => {
                         </div>
                       )}
                       <p className="small text-muted mb-0">{project.description}</p>
+                      {resolvedList.length > 1 && (
+                        <div className="d-flex gap-1 mt-3 pt-2 border-top overflow-auto">
+                          {resolvedList.slice(0, 5).map((thumb, tIdx) => (
+                            <button
+                              key={`${thumb}-${tIdx}`}
+                              type="button"
+                              className="p-0 border-0 bg-transparent flex-shrink-0"
+                              aria-label={`View photo ${tIdx + 1} of ${project.title}`}
+                              onClick={() =>
+                                setPreviewItem({
+                                  src: thumb,
+                                  images: resolvedList,
+                                  startIndex: tIdx,
+                                  title: project.title,
+                                  category: project.category,
+                                  subtitle: `${project.location}${project.description ? ` — ${project.description}` : ''}`,
+                                })
+                              }
+                            >
+                              <img
+                                src={thumb}
+                                alt=""
+                                className="rounded border"
+                                style={{ width: '44px', height: '34px', objectFit: 'cover', display: 'block' }}
+                              />
+                            </button>
+                          ))}
+                          {resolvedList.length > 5 && (
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-light border px-2 py-0 small fw-semibold flex-shrink-0"
+                              style={{ fontSize: '0.72rem', height: '34px' }}
+                              onClick={() =>
+                                setPreviewItem({
+                                  src: imgUrl,
+                                  images: resolvedList,
+                                  startIndex: 5,
+                                  title: project.title,
+                                  category: project.category,
+                                  subtitle: `${project.location}${project.description ? ` — ${project.description}` : ''}`,
+                                })
+                              }
+                            >
+                              +{resolvedList.length - 5}
+                            </button>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

@@ -681,6 +681,60 @@ a {
   backdrop-filter: blur(6px);
 }
 
+.ts-photo-count-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(11, 18, 33, 0.82);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ts-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(11, 18, 33, 0.78);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.ts-lightbox-prev {
+  left: 12px;
+}
+
+.ts-lightbox-next {
+  right: 12px;
+}
+
+.ts-lightbox-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(11, 18, 33, 0.8);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
 /* Lightbox Modal */
 .ts-lightbox-backdrop {
   position: fixed;

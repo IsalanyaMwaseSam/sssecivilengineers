@@ -41,14 +41,16 @@ const AdminDashboard = () => {
   const [storageInfo, setStorageInfo] = useState({ storage: 'local', bucket: '' });
   const [auditLogs, setAuditLogs] = useState([]);
 
-  // Projects CMS form state
+  // Projects CMS form state (supports multiple photos per project)
   const [projectList, setProjectList] = useState([]);
   const [projEditId, setProjEditId] = useState(null);
   const [projTitle, setProjTitle] = useState('');
   const [projLocation, setProjLocation] = useState('');
   const [projCategory, setProjCategory] = useState('Construction');
   const [projDesc, setProjDesc] = useState('');
-  const [projFile, setProjFile] = useState(null);
+  const [projFiles, setProjFiles] = useState([]);
+  const [projPreviews, setProjPreviews] = useState([]);
+  const [projExistingImages, setProjExistingImages] = useState([]);
   const [projSaving, setProjSaving] = useState(false);
   const projFileRef = useRef(null);
 
@@ -185,14 +187,47 @@ const AdminDashboard = () => {
   };
 
   // Project CMS actions
+  const clearNewProjectFiles = () => {
+    projPreviews.forEach((url) => URL.revokeObjectURL(url));
+    setProjFiles([]);
+    setProjPreviews([]);
+    if (projFileRef.current) projFileRef.current.value = '';
+  };
+
   const resetProjectForm = () => {
     setProjEditId(null);
     setProjTitle('');
     setProjLocation('');
     setProjCategory('Construction');
     setProjDesc('');
-    setProjFile(null);
+    setProjExistingImages([]);
+    clearNewProjectFiles();
+  };
+
+  const handleProjectFilesSelected = (e) => {
+    const picked = Array.from(e.target.files || []);
+    if (picked.length === 0) return;
+
+    const maxNew = Math.max(0, 15 - projFiles.length);
+    const toAdd = picked.slice(0, maxNew);
+    const newUrls = toAdd.map((file) => URL.createObjectURL(file));
+    setProjFiles((prev) => [...prev, ...toAdd]);
+    setProjPreviews((prev) => [...prev, ...newUrls]);
     if (projFileRef.current) projFileRef.current.value = '';
+  };
+
+  const handleRemoveNewProjectFile = (idx) => {
+    URL.revokeObjectURL(projPreviews[idx]);
+    setProjFiles((prev) => prev.filter((_, i) => i !== idx));
+    setProjPreviews((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const handleRemoveExistingProjectImage = (url) => {
+    setProjExistingImages((prev) => prev.filter((u) => u !== url));
+  };
+
+  const handleMakeCoverExistingImage = (url) => {
+    setProjExistingImages((prev) => [url, ...prev.filter((u) => u !== url)]);
   };
 
   const handleSaveProject = async (e) => {
@@ -205,7 +240,10 @@ const AdminDashboard = () => {
     fd.append('location', projLocation);
     fd.append('category', projCategory);
     fd.append('description', projDesc);
-    if (projFile) fd.append('image', projFile);
+    if (projEditId) {
+      fd.append('keepImages', JSON.stringify(projExistingImages));
+    }
+    projFiles.forEach((file) => fd.append('images', file));
 
     setProjSaving(true);
     try {
@@ -240,8 +278,10 @@ const AdminDashboard = () => {
     setProjLocation(p.location || '');
     setProjCategory(p.category || 'Construction');
     setProjDesc(p.description || '');
-    setProjFile(null);
-    if (projFileRef.current) projFileRef.current.value = '';
+    const existingList =
+      Array.isArray(p.images) && p.images.length > 0 ? p.images : p.image ? [p.image] : [];
+    setProjExistingImages(existingList);
+    clearNewProjectFiles();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -795,20 +835,111 @@ const AdminDashboard = () => {
                 </div>
                 <div className="col-12">
                   <label className="form-label small fw-semibold mb-1" htmlFor="p-img">
-                    Project Photo {projEditId ? '(optional when editing)' : ''}
+                    Project Photos — Select Multiple at Once (up to 15 photos, 6MB each)
                   </label>
                   <input
                     ref={projFileRef}
                     id="p-img"
                     type="file"
+                    multiple
                     accept="image/jpeg,image/png,image/webp,image/gif"
                     className="ts-input"
-                    onChange={(e) => setProjFile(e.target.files[0] || null)}
+                    onChange={handleProjectFilesSelected}
                   />
+                  <div className="small text-muted mt-1">
+                    You can select several photos together for this one project (front, interior,
+                    roof, compound). First photo is used as the cover.
+                  </div>
+
+                  {/* Existing saved photos when editing */}
+                  {projEditId && projExistingImages.length > 0 && (
+                    <div className="mt-3">
+                      <div className="small fw-semibold mb-2">
+                        Saved Photos in This Project ({projExistingImages.length})
+                      </div>
+                      <div className="d-flex flex-wrap gap-2">
+                        {projExistingImages.map((url, idx) => (
+                          <div
+                            key={`${url}-${idx}`}
+                            className="position-relative border rounded-2 overflow-hidden bg-light"
+                            style={{ width: '92px' }}
+                          >
+                            <img
+                              src={resolveImageUrl(url)}
+                              alt={`Saved ${idx + 1}`}
+                              style={{ width: '92px', height: '72px', objectFit: 'cover', display: 'block' }}
+                            />
+                            <button
+                              type="button"
+                              className="btn btn-danger btn-sm p-0 position-absolute top-0 end-0"
+                              style={{ width: '22px', height: '22px', lineHeight: 1, fontSize: '0.7rem' }}
+                              aria-label="Remove saved photo"
+                              onClick={() => handleRemoveExistingProjectImage(url)}
+                            >
+                              ×
+                            </button>
+                            <div className="p-1 text-center">
+                              {idx === 0 ? (
+                                <span className="badge bg-primary" style={{ fontSize: '0.62rem' }}>
+                                  Cover
+                                </span>
+                              ) : (
+                                <button
+                                  type="button"
+                                  className="btn btn-link p-0 text-decoration-none"
+                                  style={{ fontSize: '0.65rem' }}
+                                  onClick={() => handleMakeCoverExistingImage(url)}
+                                >
+                                  Set Cover
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Newly selected photos queued for upload */}
+                  {projPreviews.length > 0 && (
+                    <div className="mt-3">
+                      <div className="small fw-semibold mb-2 text-primary">
+                        New Photos Ready to Upload ({projPreviews.length})
+                      </div>
+                      <div className="d-flex flex-wrap gap-2">
+                        {projPreviews.map((src, idx) => (
+                          <div
+                            key={`${src}-${idx}`}
+                            className="position-relative border rounded-2 overflow-hidden"
+                            style={{ width: '88px', height: '70px' }}
+                          >
+                            <img
+                              src={src}
+                              alt={`Upload preview ${idx + 1}`}
+                              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                            />
+                            <button
+                              type="button"
+                              className="btn btn-danger btn-sm p-0 position-absolute top-0 end-0"
+                              style={{ width: '22px', height: '22px', lineHeight: 1, fontSize: '0.7rem' }}
+                              aria-label="Remove photo from selection"
+                              onClick={() => handleRemoveNewProjectFile(idx)}
+                            >
+                              ×
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <div className="col-12 d-flex gap-2">
+                <div className="col-12 d-flex flex-wrap gap-2">
                   <button type="submit" className="btn-ts-primary" disabled={projSaving}>
-                    {projSaving ? 'Saving...' : projEditId ? 'Update Project' : 'Add Project'}
+                    {projSaving
+                      ? 'Uploading Photos & Saving...'
+                      : projEditId
+                      ? 'Update Project'
+                      : `Add Project${projFiles.length > 0 ? ` (${projFiles.length} photo${projFiles.length === 1 ? '' : 's'})` : ''}`}
                   </button>
                   {projEditId && (
                     <button
@@ -824,37 +955,45 @@ const AdminDashboard = () => {
             </form>
 
             <div className="row g-3">
-              {projectList.map((p) => (
-                <div key={p.id} className="col-sm-6 col-lg-4">
-                  <div className="ts-gallery-card">
-                    <div className="ts-gallery-thumb" style={{ cursor: 'default', height: '180px' }}>
-                      <img src={resolveImageUrl(p.image)} alt={p.title} />
-                      <span className="ts-cat-tag">{p.category}</span>
-                    </div>
-                    <div className="p-3 d-flex flex-column flex-grow-1">
-                      <h6 className="mb-1">{p.title}</h6>
-                      <div className="small text-primary mb-1">{p.location}</div>
-                      <p className="small text-muted mb-3 flex-grow-1">{p.description}</p>
-                      <div className="d-flex gap-2">
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-outline-primary flex-grow-1"
-                          onClick={() => handleEditProject(p)}
-                        >
-                          Edit
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-outline-danger flex-grow-1"
-                          onClick={() => handleDeleteProject(p.id)}
-                        >
-                          Delete
-                        </button>
+              {projectList.map((p) => {
+                const imgs =
+                  Array.isArray(p.images) && p.images.length > 0 ? p.images : [p.image];
+                return (
+                  <div key={p.id} className="col-sm-6 col-lg-4">
+                    <div className="ts-gallery-card">
+                      <div className="ts-gallery-thumb" style={{ cursor: 'default', height: '180px' }}>
+                        <img src={resolveImageUrl(imgs[0])} alt={p.title} />
+                        <span className="ts-cat-tag">{p.category}</span>
+                        <span className="ts-photo-count-tag">
+                          <i className="bi bi-images"></i>
+                          <span>{imgs.length}</span>
+                        </span>
+                      </div>
+                      <div className="p-3 d-flex flex-column flex-grow-1">
+                        <h6 className="mb-1 ts-inquiry-text">{p.title}</h6>
+                        <div className="small text-primary mb-1 ts-inquiry-text">{p.location}</div>
+                        <p className="small text-muted mb-3 flex-grow-1 ts-inquiry-text">{p.description}</p>
+                        <div className="ts-inquiry-actions">
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-primary"
+                            onClick={() => handleEditProject(p)}
+                          >
+                            Edit / Photos
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-danger"
+                            onClick={() => handleDeleteProject(p.id)}
+                          >
+                            Delete
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </>
         )}
