@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Triple S Civil Engineers Logo">
+  <defs>
+    <linearGradient id="tsAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <linearGradient id="tsNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1221" />
+      <stop offset="100%" stop-color="#1A2947" />
+    </linearGradient>
+  </defs>
+  <polygon points="60,6 108,33 108,87 60,114 12,87 12,33" fill="url(#tsNavy)" stroke="url(#tsAmber)" stroke-width="4" />
+  <rect x="30" y="54" width="14" height="36" rx="2" fill="#FFFFFF" opacity="0.92" />
+  <rect x="53" y="34" width="14" height="56" rx="2" fill="url(#tsAmber)" />
+  <rect x="76" y="46" width="14" height="44" rx="2" fill="#FFFFFF" opacity="0.92" />
+  <polygon points="48,34 60,22 72,34" fill="url(#tsAmber)" />
+  <rect x="24" y="88" width="72" height="5" rx="2.5" fill="url(#tsAmber)" />
+  <text x="60" y="79" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="2.5" fill="#0B1221">SSS</text>
+</svg>

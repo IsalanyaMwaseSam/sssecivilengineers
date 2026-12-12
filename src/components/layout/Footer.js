@@ -19,9 +19,11 @@ const Footer = () => {
           <div className="row g-4">
             <div className="col-lg-4 col-md-6">
               <Link to="/" className="ts-brand mb-3">
-                <span className="ts-brand-mark">
-                  <i className="bi bi-building"></i>
-                </span>
+                <img
+                  src="/img/triple-s-logo.jpg"
+                  alt="Triple S Logo"
+                  className="ts-brand-logo-img"
+                />
                 <span>
                   {settings.shortName}
                   <span className="ts-brand-sub">{settings.companyName}</span>

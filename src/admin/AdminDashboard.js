@@ -418,6 +418,14 @@ const AdminDashboard = () => {
           <div className="d-flex flex-wrap gap-2">
             <button
               type="button"
+              className="btn-ts-primary py-2 px-3"
+              onClick={() => navigate('/letterhead')}
+            >
+              <i className="bi bi-file-earmark-text"></i>
+              <span>Official Letterhead</span>
+            </button>
+            <button
+              type="button"
               className="btn-ts-dark py-2 px-3"
               onClick={() => navigate('/admin/gallery')}
             >

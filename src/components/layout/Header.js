@@ -71,9 +71,11 @@ const Header = () => {
         <div className="container">
           <nav className="navbar navbar-expand-lg navbar-dark py-2 px-0">
             <Link to="/" className="ts-brand">
-              <span className="ts-brand-mark">
-                <i className="bi bi-building"></i>
-              </span>
+              <img
+                src="/img/triple-s-logo.jpg"
+                alt="Triple S Logo"
+                className="ts-brand-logo-img"
+              />
               <span>
                 {settings.shortName}
                 <span className="ts-brand-sub">{settings.companyName}</span>

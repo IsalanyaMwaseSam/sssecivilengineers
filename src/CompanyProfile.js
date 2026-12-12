@@ -29,13 +29,20 @@ const CompanyProfile = () => {
           style={{ maxWidth: '900px', boxShadow: 'var(--ts-shadow-md)' }}
         >
           {/* Header */}
-          <div className="pb-4 mb-4 border-bottom d-flex flex-column flex-md-row justify-content-between gap-3">
-            <div>
-              <div className="small fw-bold text-primary text-uppercase mb-1">
-                Official Company Profile
+          <div className="pb-4 mb-4 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div className="d-flex align-items-center gap-3">
+              <img
+                src="/img/triple-s-logo.jpg"
+                alt="Triple S Logo"
+                style={{ width: '72px', height: '72px', objectFit: 'contain', borderRadius: '8px' }}
+              />
+              <div>
+                <div className="small fw-bold text-primary text-uppercase mb-1">
+                  Official Company Profile
+                </div>
+                <h2 className="mb-1">{settings.companyName}</h2>
+                <p className="small text-muted mb-0">{settings.tagline}</p>
               </div>
-              <h2 className="mb-1">{settings.companyName}</h2>
-              <p className="small text-muted mb-0">{settings.tagline}</p>
             </div>
             <div className="small text-md-end">
               <div><strong>Location:</strong> {settings.location}</div>

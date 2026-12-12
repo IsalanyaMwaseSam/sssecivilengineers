@@ -13,6 +13,7 @@ import Testimonial from './Testimonial';
 import Contact from './Contact';
 import Gallery from './Gallery';
 import CompanyProfile from './CompanyProfile';
+import Letterhead from './Letterhead';
 import ClientPortal from './portal/ClientPortal';
 import TrackProject from './portal/TrackProject';
 import AdminLogin from './admin/AdminLogin';
@@ -66,6 +67,7 @@ function App() {
           <Route path="/portal" element={<ClientPortal />} />
           <Route path="/track" element={<TrackProject />} />
           <Route path="/company-profile" element={<CompanyProfile />} />
+          <Route path="/letterhead" element={<Letterhead />} />
           <Route path="/quote" element={<Navigate to="/contact" replace />} />
           <Route path="/get-a-quote" element={<Navigate to="/contact" replace />} />
           <Route path="/admin/login" element={<AdminLogin />} />

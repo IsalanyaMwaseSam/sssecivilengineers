@@ -273,6 +273,86 @@ a {
   flex-shrink: 0;
 }
 
+.ts-brand-logo-img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #fff;
+  padding: 2px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Official A4 Letterhead Builder */
+.ts-lh-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  border: 1px solid var(--ts-border);
+  box-shadow: var(--ts-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ts-lh-topbar {
+  height: 10px;
+  background: linear-gradient(90deg, var(--ts-ink) 0%, var(--ts-ink) 68%, var(--ts-amber) 68%, var(--ts-amber-bright) 100%);
+}
+
+.ts-lh-header {
+  padding: 18px 28px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 2px solid var(--ts-ink);
+  position: relative;
+}
+
+.ts-lh-contact {
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.ts-lh-watermark {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ts-lh-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 28px 32px;
+}
+
+.ts-lh-footer {
+  position: relative;
+  z-index: 1;
+  padding: 10px 28px 14px;
+  border-top: 1px solid var(--ts-border);
+  background: #f8fafc;
+  font-size: 0.68rem;
+  color: var(--ts-muted);
+}
+
+.ts-lh-bottombar {
+  height: 7px;
+  background: linear-gradient(90deg, var(--ts-amber) 0%, var(--ts-amber-bright) 30%, var(--ts-ink) 30%, var(--ts-ink) 100%);
+}
+
 .ts-brand-sub {
   display: block;
   font-size: 0.64rem;
@@ -1086,6 +1166,11 @@ a {
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
   .ts-topbar,
   .ts-navbar-wrap,
   .ts-footer,
@@ -1097,5 +1182,13 @@ a {
   body {
     padding-bottom: 0 !important;
     background: #fff !important;
+  }
+
+  .ts-lh-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    max-width: none !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
   }
 }
