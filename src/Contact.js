@@ -115,7 +115,7 @@ const Contact = () => {
                   allowFullScreen=""
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Triple S Expendable Civil Engineers Location on Google Maps"
+                  title="Triple S Expendables Civil Engineers Ltd Location on Google Maps"
                 ></iframe>
               </div>
             </div>

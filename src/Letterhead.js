@@ -163,7 +163,7 @@ const Letterhead = () => {
                     lineHeight: 1.15,
                   }}
                 >
-                  TRIPLE S EXPENDABLE
+                  TRIPLE S
                 </div>
                 <div
                   className="fw-bold text-uppercase"
@@ -173,7 +173,7 @@ const Letterhead = () => {
                     color: 'var(--ts-amber)',
                   }}
                 >
-                  Civil Engineers Ltd
+                  Expendables Civil Engineers Ltd
                 </div>
                 <div className="small text-muted fst-italic mt-1" style={{ fontSize: '0.72rem' }}>
                   {settings.tagline}

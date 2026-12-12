@@ -726,7 +726,7 @@ const AdminDashboard = () => {
                           {waDigits && (
                             <a
                               href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
-                                `Hello ${inq.name}, this is Triple S Civil Engineers following up on your consultation request.`
+                                `Hello ${inq.name}, this is Triple S Expendables Civil Engineers Ltd following up on your consultation request.`
                               )}`}
                               target="_blank"
                               rel="noopener noreferrer"

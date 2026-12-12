@@ -68,7 +68,7 @@ const ProjectEstimator = () => {
   };
 
   const whatsappText = encodeURIComponent(
-    `Hello Triple S Civil Engineers! I want a free consultation & cost estimate for: ${selectedType.label} (${selectedScale.label}, ${selectedFinish.label} finish).`
+    `Hello Triple S Expendables Civil Engineers Ltd! I want a free consultation & cost estimate for: ${selectedType.label} (${selectedScale.label}, ${selectedFinish.label} finish).`
   );
 
   return (
