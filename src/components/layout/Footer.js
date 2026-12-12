@@ -20,8 +20,8 @@ const Footer = () => {
             <div className="col-lg-4 col-md-6">
               <Link to="/" className="ts-brand mb-3">
                 <img
-                  src="/img/triple-s-logo.jpg"
-                  alt="Triple S Logo"
+                  src="/img/expendables-logo.jpg"
+                  alt="Expendables Civil Engineers Ltd Logo"
                   className="ts-brand-logo-img"
                 />
                 <span>

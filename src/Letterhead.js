@@ -149,8 +149,8 @@ const Letterhead = () => {
           <header className="ts-lh-header">
             <div className="d-flex align-items-center gap-3">
               <img
-                src="/img/triple-s-logo.jpg"
-                alt="Triple S Logo"
+                src="/img/expendables-logo.jpg"
+                alt="Expendables Civil Engineers Ltd Logo"
                 style={{ width: '74px', height: '74px', objectFit: 'contain', borderRadius: '8px' }}
               />
               <div>
@@ -163,7 +163,7 @@ const Letterhead = () => {
                     lineHeight: 1.15,
                   }}
                 >
-                  TRIPLE S
+                  EXPENDABLES
                 </div>
                 <div
                   className="fw-bold text-uppercase"
@@ -173,7 +173,7 @@ const Letterhead = () => {
                     color: 'var(--ts-amber)',
                   }}
                 >
-                  Expendables Civil Engineers Ltd
+                  Civil Engineers Ltd
                 </div>
                 <div className="small text-muted fst-italic mt-1" style={{ fontSize: '0.72rem' }}>
                   {settings.tagline}
@@ -192,7 +192,7 @@ const Letterhead = () => {
           </header>
 
           {/* Subtle watermark */}
-          <img src="/img/triple-s-logo.jpg" alt="" className="ts-lh-watermark" />
+          <img src="/img/expendables-logo.jpg" alt="" className="ts-lh-watermark" />
 
           <main className="ts-lh-body">
             {!blankMode && (

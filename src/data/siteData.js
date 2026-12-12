@@ -1,6 +1,6 @@
 export const COMPANY_INFO = {
-  name: 'Triple S Expendables Civil Engineers Ltd',
-  shortName: 'EXPENDABLES CIVIL ENGINEERS LTD',
+  name: 'Expendables Civil Engineers Ltd',
+  shortName: 'EXPENDABLES',
   tagline: 'You dream it, we build it — strong, neat, and on time.',
   location: 'Nansana, Wakiso District, Uganda',
   phoneDisplay: '+256 751 299 834',
@@ -177,6 +177,6 @@ export const TESTIMONIALS = [
     project: 'Civil Engineer & Partner',
     image: '/img/Client3.jpeg',
     quote:
-      'Triple S Expendables Civil Engineers Ltd has skilled workers and disciplined site supervision. They deliver exactly what they promise.',
+      'Expendables Civil Engineers Ltd has skilled workers and disciplined site supervision. They deliver exactly what they promise.',
   },
 ];

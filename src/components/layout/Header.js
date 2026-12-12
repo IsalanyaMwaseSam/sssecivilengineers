@@ -72,8 +72,8 @@ const Header = () => {
           <nav className="navbar navbar-expand-lg navbar-dark py-2 px-0">
             <Link to="/" className="ts-brand">
               <img
-                src="/img/triple-s-logo.jpg"
-                alt="Triple S Logo"
+                src="/img/expendables-logo.jpg"
+                alt="Expendables Civil Engineers Ltd Logo"
                 className="ts-brand-logo-img"
               />
               <span>

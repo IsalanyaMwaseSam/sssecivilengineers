@@ -32,8 +32,8 @@ const CompanyProfile = () => {
           <div className="pb-4 mb-4 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div className="d-flex align-items-center gap-3">
               <img
-                src="/img/triple-s-logo.jpg"
-                alt="Triple S Logo"
+                src="/img/expendables-logo.jpg"
+                alt="Expendables Civil Engineers Ltd Logo"
                 style={{ width: '72px', height: '72px', objectFit: 'contain', borderRadius: '8px' }}
               />
               <div>
