@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import PageHero from './components/common/PageHero';
 import LightboxModal from './components/common/LightboxModal';
 import { API_BASE, parseJsonSafe } from './config';
+import { resolveImageUrl } from './context/SiteContext';
 
 const Gallery = () => {
   const [galleryItems, setGalleryItems] = useState([]);
@@ -47,7 +48,7 @@ const Gallery = () => {
       <PageHero
         title="Photo Gallery"
         breadcrumb="Gallery"
-        subtitle="Live progress photos and completed builds uploaded directly from our engineering sites."
+        subtitle="Grouped site albums and real progress photos uploaded directly from our construction sites."
       />
 
       <section className="ts-section ts-section-surface">
@@ -99,9 +100,9 @@ const Gallery = () => {
               <div className="fs-1 text-primary mb-2">
                 <i className="bi bi-images"></i>
               </div>
-              <h5 className="mb-2">No Uploaded Gallery Photos Yet</h5>
+              <h5 className="mb-2">No Uploaded Gallery Albums Yet</h5>
               <p className="small text-muted mb-4">
-                New project site photos uploaded through the Admin Gallery will appear here
+                New project site albums uploaded through the Admin Gallery will appear here
                 automatically. In the meantime, explore our featured portfolio projects.
               </p>
               <Link to="/project" className="btn-ts-primary">
@@ -112,9 +113,12 @@ const Gallery = () => {
           ) : (
             <div className="row g-4">
               {filteredItems.map((item) => {
-                const fullImgUrl = item.imageUrl.startsWith('http')
-                  ? item.imageUrl
-                  : `${API_BASE}${item.imageUrl}`;
+                const rawList =
+                  Array.isArray(item.images) && item.images.length > 0
+                    ? item.images
+                    : [item.imageUrl];
+                const resolvedList = rawList.filter(Boolean).map((u) => resolveImageUrl(u));
+                const coverUrl = resolvedList[0];
                 return (
                   <div key={item.id} className="col-md-6 col-lg-4">
                     <div className="ts-gallery-card">
@@ -122,23 +126,83 @@ const Gallery = () => {
                         className="ts-gallery-thumb"
                         onClick={() =>
                           setPreviewItem({
-                            src: fullImgUrl,
+                            src: coverUrl,
+                            images: resolvedList,
+                            startIndex: 0,
                             title: item.title,
                             category: item.category || 'Construction',
                             subtitle: item.description,
                           })
                         }
                       >
-                        <img src={fullImgUrl} alt={item.title} />
+                        <img src={coverUrl} alt={item.title} />
                         <span className="ts-cat-tag">{item.category || 'Construction'}</span>
+                        {resolvedList.length > 1 && (
+                          <span className="ts-photo-count-tag">
+                            <i className="bi bi-images"></i>
+                            <span>{resolvedList.length} Photos</span>
+                          </span>
+                        )}
                         <div className="ts-gallery-zoom">
                           <i className="bi bi-zoom-in"></i>
                         </div>
                       </div>
-                      <div className="p-3 p-md-4">
+                      <div className="p-3 p-md-4 d-flex flex-column flex-grow-1">
                         <h5 className="mb-1">{item.title}</h5>
                         {item.description && (
                           <p className="small text-muted mb-0">{item.description}</p>
+                        )}
+                        {resolvedList.length > 1 && (
+                          <div className="d-flex gap-1 mt-3 pt-2 border-top overflow-auto">
+                            {resolvedList.slice(0, 5).map((thumb, tIdx) => (
+                              <button
+                                key={`${thumb}-${tIdx}`}
+                                type="button"
+                                className="p-0 border-0 bg-transparent flex-shrink-0"
+                                aria-label={`View item ${tIdx + 1} of ${item.title}`}
+                                onClick={() =>
+                                  setPreviewItem({
+                                    src: thumb,
+                                    images: resolvedList,
+                                    startIndex: tIdx,
+                                    title: item.title,
+                                    category: item.category || 'Construction',
+                                    subtitle: item.description,
+                                  })
+                                }
+                              >
+                                <img
+                                  src={thumb}
+                                  alt=""
+                                  className="rounded border"
+                                  style={{
+                                    width: '44px',
+                                    height: '34px',
+                                    objectFit: 'cover',
+                                    display: 'block',
+                                  }}
+                                />
+                              </button>
+                            ))}
+                            {resolvedList.length > 5 && (
+                              <button
+                                type="button"
+                                className="btn btn-sm btn-light border px-2 py-0 small fw-semibold flex-shrink-0"
+                                onClick={() =>
+                                  setPreviewItem({
+                                    src: resolvedList[5],
+                                    images: resolvedList,
+                                    startIndex: 5,
+                                    title: item.title,
+                                    category: item.category || 'Construction',
+                                    subtitle: item.description,
+                                  })
+                                }
+                              >
+                                +{resolvedList.length - 5}
+                              </button>
+                            )}
+                          </div>
                         )}
                       </div>
                     </div>
