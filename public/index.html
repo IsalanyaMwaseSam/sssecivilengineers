@@ -2,34 +2,37 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/logo192.png" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0B1221" />
+    <meta name="application-name" content="Expendables Civil Engineers Ltd" />
     <meta
       name="description"
       content="Expendables Civil Engineers Ltd — Trusted builders & civil engineers in Nansana, Kampala & Uganda. House plans, building construction, renovations, plumbing, electrical work, and live client project tracking."
     />
     <meta name="google-site-verification" content="DeizFCXo8qr_IHWYidab5DBxa7BmlhaD8dtPRry7U4k" />
     <meta name="msvalidate.01" content="E22960671949B23075678A144417C02E" />
+    <link rel="canonical" href="https://sssecivilengineers.onrender.com/" />
 
-    <!-- Open Graph / WhatsApp Rich Share Preview -->
+    <!-- Open Graph / WhatsApp / Google Site Name -->
+    <meta property="og:site_name" content="Expendables Civil Engineers Ltd" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Expendables Civil Engineers Ltd — Builders in Uganda" />
+    <meta property="og:url" content="https://sssecivilengineers.onrender.com/" />
+    <meta property="og:title" content="Expendables Civil Engineers Ltd — Builders & Civil Engineers in Uganda" />
     <meta
       property="og:description"
       content="We build strong homes, rentals & commercial buildings across Uganda. Honest budgets, engineer supervision, and live photo/video progress tracking."
     />
-    <meta property="og:image" content="%PUBLIC_URL%/img/expendables-logo.jpg" />
+    <meta property="og:image" content="https://sssecivilengineers.onrender.com/img/expendables-logo.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Expendables Civil Engineers Ltd" />
+    <meta name="twitter:title" content="Expendables Civil Engineers Ltd — Builders & Civil Engineers in Uganda" />
     <meta
       name="twitter:description"
       content="Trusted civil engineers & builders in Uganda — house plans, building, renovations & live client portal."
     />
-    <meta name="twitter:image" content="%PUBLIC_URL%/img/expendables-logo.jpg" />
-
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <link href="%PUBLIC_URL%/img/favicon.ico" rel="icon" />
+    <meta name="twitter:image" content="https://sssecivilengineers.onrender.com/img/expendables-logo.jpg" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,23 +50,37 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
 
-    <!-- Google Local Business Structured Data -->
+    <!-- Google Site Name + Local Business Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "GeneralContractor",
-        "name": "Expendables Civil Engineers Ltd",
-        "description": "Civil engineering, residential and commercial building construction, house plans, plumbing, electrical works, roofing, and renovations in Uganda.",
-        "telephone": "+256751299834",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Nansana",
-          "addressLocality": "Wakiso",
-          "addressRegion": "Central Region",
-          "addressCountry": "UG"
-        },
-        "areaServed": "Uganda",
-        "openingHours": "Mo-Sa 08:00-18:00"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Expendables Civil Engineers Ltd",
+            "alternateName": ["Expendables Civil Engineers", "Expendables"],
+            "url": "https://sssecivilengineers.onrender.com/"
+          },
+          {
+            "@type": "GeneralContractor",
+            "name": "Expendables Civil Engineers Ltd",
+            "url": "https://sssecivilengineers.onrender.com/",
+            "logo": "https://sssecivilengineers.onrender.com/img/expendables-logo.jpg",
+            "image": "https://sssecivilengineers.onrender.com/img/expendables-logo.jpg",
+            "description": "Civil engineering, residential and commercial building construction, house plans, plumbing, electrical works, roofing, and renovations in Uganda.",
+            "telephone": "+256751299834",
+            "email": "isalanyamwasesam@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Nansana",
+              "addressLocality": "Wakiso",
+              "addressRegion": "Central Region",
+              "addressCountry": "UG"
+            },
+            "areaServed": "Uganda",
+            "openingHours": "Mo-Sa 08:00-18:00"
+          }
+        ]
       }
     </script>
 
@@ -74,7 +91,7 @@
     ></script>
 
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>Expendables Civil Engineers Ltd — Builders & Civil Engineers in Uganda</title>
+    <title>Expendables Civil Engineers Ltd — Builders &amp; Civil Engineers in Uganda</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
